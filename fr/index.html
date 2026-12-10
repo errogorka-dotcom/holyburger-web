@@ -553,13 +553,15 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
 .t-vinyl:hover .theme-fx, .t-vinyl:focus-visible .theme-fx, .t-vinyl.fx-on .theme-fx{opacity:1; transform:none; animation:spin 3s linear infinite;}
 @keyframes spin{to{rotate:360deg;}}
 /* Donald Trump — brillo dorado */
-/* Donald Trump — gorra roja "HOLY FIRST" que cae sobre la burger */
-.t-gold .theme-fx{inset:auto; top:21%; left:50%; width:48%; max-width:210px; aspect-ratio:2.3; transform:translate(-50%,-180%) rotate(-12deg); opacity:0; transition:transform .6s cubic-bezier(.2,1.6,.4,1), opacity .2s ease; filter:drop-shadow(0 8px 8px rgba(0,0,0,.3));}
-.t-gold .theme-fx::before{content:"HOLY FIRST"; position:absolute; left:4%; right:22%; top:0; bottom:16%; display:flex; align-items:center; justify-content:center; padding-top:6%; background:radial-gradient(ellipse at 35% 25%, #ff3b4e, #d40f25 55%, #a3001a); border-radius:50% 50% 14% 14% / 100% 100% 14% 14%; box-shadow:inset -8px -6px 0 rgba(0,0,0,.18), inset 0 -3px 0 rgba(255,255,255,.15); color:#fff; font-family:var(--f-heavy); font-size:clamp(.72rem,1.25vw,1rem); letter-spacing:.06em; text-shadow:0 1px 0 rgba(0,0,0,.25);}
-.t-gold .theme-fx::after{content:""; position:absolute; right:0; bottom:0; width:48%; height:28%; background:linear-gradient(#c2001d,#8f0016); border-radius:50% 60% 40% 50% / 60% 70% 30% 40%; box-shadow:0 3px 0 rgba(0,0,0,.25);}
-.t-gold:hover .theme-fx, .t-gold:focus-visible .theme-fx, .t-gold.fx-on .theme-fx{opacity:1; transform:translate(-50%,0) rotate(-6deg);}
-.t-gold:hover .item-thumb img, .t-gold:focus-visible .item-thumb img, .t-gold.fx-on .item-thumb img{transform:scale(1.04) translateY(4%);}
-.t-gold:hover, .t-gold.fx-on{border-color:#d40f25 !important; box-shadow:0 0 0 2px #d40f25, 0 0 34px rgba(212,15,37,.35), 8px 8px 0 rgba(0,0,0,.5) !important;}
+/* Donald Trump — una corbata roja (muy larga, como manda el personaje) que cae y se balancea; brillo dorado */
+.t-gold .theme-fx{inset:auto; top:-3px; right:12%; left:auto; width:clamp(20px,6.5%,28px) !important; aspect-ratio:40/170 !important; height:auto !important; max-height:none !important; bottom:auto !important; z-index:3; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 170'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23ff3348'/%3E%3Cstop offset='.55' stop-color='%23d40f25'/%3E%3Cstop offset='1' stop-color='%238f0016'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M13 0h14l-3 16h-8z' fill='%23b00d20' stroke='%236e0012' stroke-width='1.5'/%3E%3Cpath d='M15 16h10l8 128-13 22-13-22z' fill='url(%23g)' stroke='%236e0012' stroke-width='1.5'/%3E%3Cpath d='M19 22v118' stroke='rgba(255,255,255,.22)' stroke-width='2.5' stroke-linecap='round'/%3E%3Crect x='8' y='58' width='24' height='5' rx='1.5' fill='%23ffd500' stroke='%23a07a00' stroke-width='1'/%3E%3C/svg%3E") top center/100% 100% no-repeat; transform:none; transform-origin:50% 0; translate:0 -115%; rotate:0deg; opacity:0; transition:translate .55s cubic-bezier(.2,1.5,.4,1), opacity .2s ease; filter:drop-shadow(2px 5px 4px rgba(0,0,0,.4)); pointer-events:none;}
+.t-gold .theme-fx::before, .t-gold .theme-fx::after{content:none;}
+.t-gold:hover .theme-fx, .t-gold:focus-visible .theme-fx, .t-gold.fx-on .theme-fx{opacity:1; translate:0 0; animation:tieSwing 2.4s .45s ease-in-out infinite;}
+@keyframes tieSwing{0%,100%{rotate:0deg} 25%{rotate:9deg} 75%{rotate:-7deg}}
+.t-gold:hover .item-thumb::after, .t-gold.fx-on .item-thumb::after{background:linear-gradient(110deg, transparent 35%, rgba(255,215,90,.45) 48%, rgba(255,255,255,.6) 50%, rgba(255,215,90,.45) 52%, transparent 65%) 120% 0/250% 100% no-repeat, rgba(255,180,0,.10); mix-blend-mode:screen; animation:goldSweep 1.1s .1s ease-out 1 forwards;}
+@keyframes goldSweep{to{background-position:-30% 0, 0 0}}
+.t-gold:hover, .t-gold.fx-on{border-color:#e7b84a !important; box-shadow:0 0 0 2px #e7b84a, 0 0 30px rgba(231,184,74,.35), 8px 8px 0 rgba(0,0,0,.5) !important;}
+@media (prefers-reduced-motion:reduce){ .t-gold .theme-fx, .t-gold .item-thumb::after{animation:none !important; transition:none;} }
 /* Milhouse — gafas redondas que caen sobre la burger */
 .t-clean .theme-fx{inset:auto; left:50%; top:30%; width:44%; aspect-ratio:2.6; margin-left:-22%; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 50'%3E%3Cg fill='rgba(190,230,255,.35)' stroke='%23111' stroke-width='6'%3E%3Ccircle cx='30' cy='25' r='21'/%3E%3Ccircle cx='100' cy='25' r='21'/%3E%3C/g%3E%3Cpath d='M51 22 q14 -10 28 0' fill='none' stroke='%23111' stroke-width='6'/%3E%3Cpath d='M9 20 L1 14 M121 20 L129 14' stroke='%23111' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M18 14 l8 -4 M88 14 l8 -4' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat; opacity:0; transform:translateY(-140%) rotate(-14deg); transition:transform .55s cubic-bezier(.2,1.7,.4,1), opacity .2s ease; filter:drop-shadow(0 6px 6px rgba(0,0,0,.25));}
 .t-clean:hover .theme-fx, .t-clean:focus-visible .theme-fx, .t-clean.fx-on .theme-fx{opacity:1; transform:translateY(0) rotate(-3deg);}
@@ -2517,7 +2519,7 @@ function initHolyArcade(){
     let score = 0, shown = 0, combo = 0, lives = 3, spawnT = 0, elapsed = 0, burgers = 0, best = 0, newBest = false, gold = 0, level = 1;
     let ang = 0, angV = 0, shake = 0, squash = 0, flashR = 0, flashW = 0, comboPop = 0, countdown = 0, lastCount = -1, endT = 0, bestBurger = [];
     let sound = false, ac = null, online = false, board = [], posted = false;
-    try{ sound = localStorage.getItem('holySound') === '1'; }catch(e){}
+    sound = true; try{ sound = localStorage.getItem('holyArcadeSnd') !== '0'; }catch(e){}
     sndBtn.setAttribute('aria-pressed', String(sound));
     try{ best = +localStorage.getItem('holyArcadeBest3') || 0; nameIn.value = localStorage.getItem('holyArcadeName') || ''; }catch(e){}
 
@@ -2555,30 +2557,100 @@ function initHolyArcade(){
           if(!ok){ msgEl.textContent = status === 429 ? T.slow : (j.error === 'name' ? T.badName : T.error); return; }
           posted = true; form.hidden = true; if(Array.isArray(j.top)) board = j.top;
           msgEl.textContent = j.rank && j.rank <= 20 ? T.published.replace('{r}', j.rank) : T.notTop;
-          if(j.rank && j.rank <= 3){ confetti(W/2, 200, 60); beep(784, .12, 'triangle', .06); beep(1047, .3, 'triangle', .07, 0, .12); }
+          if(j.rank && j.rank <= 3){ confetti(W/2, 200, 60); sfx.record(); }
           if(window.gtag) gtag('event', 'holy_arcade_publish', { score, rank: j.rank || 0 });
           setTimeout(() => showBoard(j.rank), 900);
         })
         .catch(() => { btn.disabled = false; msgEl.textContent = T.error; });
     });
 
-    /* ---------- Sonido ---------- */
-    function au(){ if(!sound) return null; if(!ac){ try{ ac = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } } if(ac.state === 'suspended') ac.resume(); return ac; }
-    function beep(f, d, type, vol, slide, delay){
-      const a = au(); if(!a) return;
-      const t0 = a.currentTime + (delay || 0), o = a.createOscillator(), g = a.createGain();
-      o.type = type || 'square'; o.frequency.setValueAtTime(f, t0); if(slide) o.frequency.exponentialRampToValueAtTime(slide, t0 + d);
-      g.gain.setValueAtTime(vol || .05, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
-      o.connect(g).connect(a.destination); o.start(t0); o.stop(t0 + d + .02);
+    /* ---------- Sonido 2027: motor propio (sin archivos), música synthwave que acelera con el nivel ---------- */
+    let master = null, musicBus = null, sfxBus = null, verb = null, noiseBuf = null;
+    function au(){
+      if(!sound) return null;
+      if(!ac){
+        try{ ac = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; }
+        const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.attack.value = .004; comp.release.value = .2;
+        master = ac.createGain(); master.gain.value = .9; master.connect(comp).connect(ac.destination);
+        musicBus = ac.createGain(); musicBus.gain.value = .32; musicBus.connect(master);
+        sfxBus = ac.createGain(); sfxBus.gain.value = .8; sfxBus.connect(master);
+        // reverb generada (sala pequeña de neón)
+        verb = ac.createConvolver(); const len = ac.sampleRate * 1.6, ir = ac.createBuffer(2, len, ac.sampleRate);
+        for(let c = 0; c < 2; c++){ const d = ir.getChannelData(c); for(let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
+        verb.buffer = ir; const vg = ac.createGain(); vg.gain.value = .35; verb.connect(vg).connect(master);
+        noiseBuf = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const nd = noiseBuf.getChannelData(0); for(let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+      }
+      if(ac.state === 'suspended') ac.resume();
+      return ac;
     }
-    let noiseBuf = null;
-    function sizzle(){
-      const a = au(); if(!a) return;
-      if(!noiseBuf){ const len = a.sampleRate * .45; noiseBuf = a.createBuffer(1, len, a.sampleRate); const ch = noiseBuf.getChannelData(0); for(let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2); }
-      const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
-      f.type = 'highpass'; f.frequency.value = 3200; g.gain.value = .12; s.buffer = noiseBuf; s.connect(f).connect(g).connect(a.destination); s.start();
+    const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+    function tone(m, d, opt){
+      const a = au(); if(!a) return; opt = opt || {};
+      const t0 = a.currentTime + (opt.at || 0), o = a.createOscillator(), g = a.createGain();
+      o.type = opt.type || 'triangle'; o.frequency.setValueAtTime(opt.f || hz(m), t0);
+      if(opt.slide) o.frequency.exponentialRampToValueAtTime(opt.slide, t0 + d);
+      if(opt.detune) o.detune.value = opt.detune;
+      const v = opt.vol || .2;
+      g.gain.setValueAtTime(.0001, t0); g.gain.exponentialRampToValueAtTime(v, t0 + (opt.atk || .006)); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
+      let node = o;
+      if(opt.lp){ const fl = a.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.setValueAtTime(opt.lp, t0); if(opt.lpTo) fl.frequency.exponentialRampToValueAtTime(opt.lpTo, t0 + d); fl.Q.value = opt.q || 6; node.connect(fl); node = fl; }
+      node.connect(g); g.connect(opt.bus || sfxBus); if(opt.wet) g.connect(verb);
+      o.start(t0); o.stop(t0 + d + .05);
     }
-    sndBtn.addEventListener('click', () => { sound = !sound; sndBtn.setAttribute('aria-pressed', String(sound)); try{ localStorage.setItem('holySound', sound ? '1' : '0'); }catch(e){} if(sound) beep(660, .12, 'triangle', .06); });
+    function noise(d, opt){
+      const a = au(); if(!a) return; opt = opt || {};
+      const t0 = a.currentTime + (opt.at || 0), s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+      s.buffer = noiseBuf; f.type = opt.ft || 'highpass'; f.frequency.setValueAtTime(opt.f || 3000, t0); if(opt.fTo) f.frequency.exponentialRampToValueAtTime(opt.fTo, t0 + d); f.Q.value = opt.q || .8;
+      g.gain.setValueAtTime(opt.vol || .2, t0); g.gain.exponentialRampToValueAtTime(.0001, t0 + d);
+      s.connect(f).connect(g).connect(opt.bus || sfxBus); if(opt.wet) g.connect(verb); s.start(t0, Math.random() * .5); s.stop(t0 + d + .02);
+    }
+    const PENTA = [0, 3, 5, 7, 10];
+    const sfx = {
+      blip(n){ tone(n > 0 ? 76 : 88, n > 0 ? .12 : .45, { type:'square', vol:.12, lp:3000, wet: n <= 0 }); if(n <= 0) tone(76, .45, { type:'sawtooth', vol:.08, lp:2400, lpTo:600, detune:7 }); },
+      catch(c){ const i = Math.min(c, 14), m = 69 + PENTA[i % 5] + 12 * Math.floor(i / 5); tone(m, .22, { type:'triangle', vol:.22, wet:true }); tone(m + 12, .08, { type:'square', vol:.05, lp:4000 }); noise(.04, { f:5000, vol:.06 }); },
+      combo(){ [0, 4, 7, 12].forEach((x, i) => tone(81 + x, .18, { type:'square', vol:.07, lp:5000, at: i * .045, wet:true })); },
+      serve(){ [57, 64, 69, 72, 76].forEach(m => tone(m, 1.1, { type:'sawtooth', vol:.07, lp:4500, lpTo:500, detune: (Math.random() - .5) * 18, wet:true })); tone(45, .5, { type:'sine', vol:.35, f: hz(45) * 2, slide: hz(45) }); noise(.5, { f:3500, vol:.12 }); noise(.9, { f:2500, vol:.05, at:.12 }); },
+      star(){ [0, 4, 7, 11, 14, 19].forEach((x, i) => tone(84 + x, .3, { type:'sine', vol:.1, at: i * .04, wet:true })); noise(.6, { ft:'bandpass', f:6000, fTo:12000, vol:.05 }); },
+      miss(){ tone(0, .35, { type:'sine', f:160, slide:42, vol:.5 }); noise(.18, { ft:'lowpass', f:900, vol:.3 }); },
+      burnt(){ noise(.6, { ft:'bandpass', f:1800, q:2, vol:.25 }); for(let i = 0; i < 6; i++) noise(.03, { f:4000, vol:.2, at: Math.random() * .4 }); tone(0, .4, { type:'sawtooth', f:70, slide:50, vol:.12, lp:400 }); },
+      level(){ noise(.9, { ft:'bandpass', f:400, fTo:9000, q:3, vol:.18 }); [57, 64, 69, 76].forEach(m => tone(m, .9, { type:'sawtooth', vol:.06, lp:800, lpTo:6000, at:.75, wet:true })); },
+      over(){ music.stop(); [76, 72, 69, 64, 57].forEach((m, i) => tone(m, .35, { type:'square', vol:.08, lp:2500, at: i * .14, wet:true })); tone(0, 1.2, { type:'sine', f:110, slide:40, vol:.3, at:.6 }); },
+      record(){ [72, 76, 79, 84, 88, 91].forEach((m, i) => tone(m, .35, { type:'triangle', vol:.12, at: i * .07, wet:true })); }
+    };
+    // Música: synthwave en La menor (Am–F–C–G), 16 pasos, tempo según nivel
+    const music = (() => {
+      let timer = 0, step = 0, next = 0, bpm = 112, on = false;
+      const prog = [[45, 57, 60, 64], [41, 53, 57, 60], [48, 55, 60, 64], [43, 55, 59, 62]];
+      function kick(t){ const a = ac, o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(42, t + .14); g.gain.setValueAtTime(.9, t); g.gain.exponentialRampToValueAtTime(.001, t + .3); o.connect(g).connect(musicBus); o.start(t); o.stop(t + .32); }
+      function hit(t, f, d, v, type){ const a = ac, s = a.createBufferSource(), fl = a.createBiquadFilter(), g = a.createGain(); s.buffer = noiseBuf; fl.type = type || 'highpass'; fl.frequency.value = f; g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + d); s.connect(fl).connect(g).connect(musicBus); s.start(t, Math.random() * .5); s.stop(t + d + .02); }
+      function syn(t, m, d, v, type, lp, wet){ const a = ac, o = a.createOscillator(), o2 = a.createOscillator(), fl = a.createBiquadFilter(), g = a.createGain(); o.type = o2.type = type; o.frequency.value = hz(m); o2.frequency.value = hz(m); o2.detune.value = 9; fl.type = 'lowpass'; fl.frequency.setValueAtTime(lp, t); fl.frequency.exponentialRampToValueAtTime(Math.max(200, lp * .25), t + d); fl.Q.value = 4; g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(fl); o2.connect(fl); fl.connect(g).connect(musicBus); if(wet) g.connect(verb); o.start(t); o2.start(t); o.stop(t + d + .05); o2.stop(t + d + .05); }
+      function schedule(){
+        if(!ac || !on) return;
+        const spb = 60 / bpm / 4;
+        while(next < ac.currentTime + .14){
+          const s = step % 16, bar = Math.floor(step / 16) % 4, ch = prog[bar], t = next;
+          if(s % 4 === 0) kick(t);
+          if(s === 4 || s === 12) hit(t, 1800, .18, .35, 'bandpass');
+          if(s % 2 === 1) hit(t, 7000, .05, level >= 3 ? .16 : .1);
+          if(s % 2 === 0) syn(t, ch[0] - (s % 4 === 2 ? 0 : 12) + 12, spb * 1.8, .16, 'sawtooth', 900 + level * 120);
+          if(level >= 2 && s % 2 === 0){ const arp = [ch[1], ch[2], ch[3], ch[2] + 12][(s / 2) % 4] + 12; syn(t, arp, spb * 1.5, .05, 'square', 3200, true); }
+          if(s === 0) [ch[1], ch[2], ch[3]].forEach(m => syn(t, m + 12, spb * 15, .028, 'sawtooth', 1600, true));
+          next += spb; step++;
+        }
+      }
+      return {
+        start(){ if(!au()) return; on = true; step = 0; next = ac.currentTime + .05; bpm = 112; clearInterval(timer); timer = setInterval(schedule, 25); musicBus.gain.cancelScheduledValues(ac.currentTime); musicBus.gain.setValueAtTime(.32, ac.currentTime); },
+        stop(){ on = false; clearInterval(timer); if(ac && musicBus){ musicBus.gain.setTargetAtTime(0, ac.currentTime, .15); setTimeout(() => { if(!on && musicBus) musicBus.gain.value = .32; }, 900); } },
+        tempo(lv){ bpm = Math.min(150, 112 + (lv - 1) * 6); },
+        get on(){ return on; }
+      };
+    })();
+    sndBtn.addEventListener('click', () => {
+      sound = !sound; sndBtn.setAttribute('aria-pressed', String(sound));
+      try{ localStorage.setItem('holyArcadeSnd', sound ? '1' : '0'); }catch(e){}
+      if(sound){ au(); sfx.blip(1); if(state === 'play' || state === 'count') music.start(); music.tempo(level); }
+      else { music.stop(); }
+    });
 
     /* ---------- Efectos ---------- */
     const MAXP = lowEnd ? 90 : 160;
@@ -2628,6 +2700,7 @@ function initHolyArcade(){
 
     /* ---------- Juego (sin tiempo: cada vez más difícil) ---------- */
     function start(){
+      au();
       state = 'count'; countdown = 3.6; lastCount = -1; score = 0; shown = 0; combo = 0; lives = 3; elapsed = 0; burgers = 0; spawnT = .2; level = 1;
       items = []; parts = []; floats = []; flying = []; stack = [{ k:'base', drop: 1 }]; newBest = false; gold = 0; bestBurger = []; endT = 0; ang = 0; angV = 0; posted = false;
       endEl.hidden = true; form.hidden = true; msgEl.textContent = ''; panel.hidden = true; cv.focus();
@@ -2652,7 +2725,7 @@ function initHolyArcade(){
       pop(T.served, W/2, topY - 10, '#39ff14', 34); pop('+' + val, W/2, topY + 26, '#ffd500', 26);
       if(stack.length >= 7 && lives < 3){ lives++; pop(T.life, W - 60, 70, '#ff2b4a', 20); }
       confetti(plateX, topY, 40); flashW = .5;
-      beep(523, .14, 'triangle', .06); beep(659, .14, 'triangle', .06, 0, .08); beep(784, .3, 'triangle', .07, 0, .16); sizzle();
+      sfx.serve();
       stack = [{ k: 'base', drop: 1 }];
     }
     function end(){
@@ -2660,14 +2733,14 @@ function initHolyArcade(){
       if(stack.length > bestBurger.length && stack.length > 1) bestBurger = stack.map(l => ({ k: l.k }));
       if(score > best){ best = score; newBest = score > 0; try{ localStorage.setItem('holyArcadeBest3', String(best)); }catch(e){} }
       if(newBest){ confetti(W/2, 230, 60); }
-      beep(392, .18, 'square', .05); beep(311, .18, 'square', .05, 0, .18); beep(262, .4, 'square', .05, 0, .36);
+      sfx.over(); if(newBest) setTimeout(() => sfx.record(), 900);
       if(window.gtag) gtag('event', 'holy_arcade', { score, burgers, level });
     }
     function rank(){ const th = [0, 400, 1200, 2500, 5000]; let r = 0; th.forEach((v, i) => { if(score >= v) r = i; }); return T.ranks[r]; }
     function loseLife(x, label){
       lives--; combo = 0; shake = reduce ? 0 : .55; flashR = 1;
       pop(label, clamp(x, 70, W - 70), H - 70, '#ff2b4a', 24);
-      beep(140, .25, 'sawtooth', .07, 60); try{ navigator.vibrate && navigator.vibrate(70); }catch(e){}
+      sfx.miss(); try{ navigator.vibrate && navigator.vibrate(70); }catch(e){}
     }
 
     function update(dt){
@@ -2687,13 +2760,13 @@ function initHolyArcade(){
       }
       if(state === 'count'){
         countdown -= dt; const n = Math.ceil(countdown - .9);
-        if(n !== lastCount){ lastCount = n; beep(n > 0 ? 440 : 880, n > 0 ? .1 : .25, 'square', .05); }
-        if(countdown <= 0) state = 'play';
+        if(n !== lastCount){ lastCount = n; sfx.blip(n); }
+        if(countdown <= 0){ state = 'play'; music.tempo(1); music.start(); }
       }
       if(state === 'play'){
         elapsed += dt; gold = Math.max(0, gold - dt);
         const lv = 1 + Math.floor(elapsed / 20);
-        if(lv !== level){ level = lv; pop(T.levelUp.replace('{n}', level), W/2, H * .4, '#00e5ff', 40); flashW = .3; [523, 659, 784, 1047].forEach((f, i) => beep(f, .1, 'square', .04, 0, i * .07)); }
+        if(lv !== level){ level = lv; pop(T.levelUp.replace('{n}', level), W/2, H * .4, '#00e5ff', 40); flashW = .3; sfx.level(); music.tempo(level); }
         spawnT -= dt;
         if(spawnT <= 0){ spawn(); if(level >= 4 && Math.random() < .14) spawn(); spawnT = Math.max(.34, 1.0 - elapsed * .007) * rand(.8, 1.2); }
         const h = towerH(), topY = PLATE_Y - h, topX = plateX + Math.sin(ang) * h;
@@ -2705,8 +2778,8 @@ function initHolyArcade(){
           const caught = it.y >= topY - 4 && it.y <= topY + 30 && Math.abs(it.x - topX) < PW * .55;
           if(caught){
             const by = topY;
-            if(it.k === 'star'){ gold = 6; score += 25; sparkle(it.x, by - 20); pop('x2 ★', it.x, by - 30, '#ffd500', 30); flashW = .35; [880, 1109, 1319, 1760].forEach((f, i) => beep(f, .12, 'triangle', .05, 0, i * .06)); continue; }
-            if(it.k === 'burnt'){ smoke(topX, by, 10); burst(topX, by, '#2a1a10', 12); loseLife(topX, T.burnt); continue; }
+            if(it.k === 'star'){ gold = 6; score += 25; sparkle(it.x, by - 20); pop('x2 ★', it.x, by - 30, '#ffd500', 30); flashW = .35; sfx.star(); continue; }
+            if(it.k === 'burnt'){ sfx.burnt(); smoke(topX, by, 10); burst(topX, by, '#2a1a10', 12); loseLife(topX, T.burnt); continue; }
             combo++; comboPop = 1;
             stack.push({ k: it.k, drop: 0 });
             angV += (it.x - topX) * .045; squash = 1;
@@ -2714,8 +2787,8 @@ function initHolyArcade(){
             if(it.k === 'top'){ serve(); continue; }
             const pts = 10 * mult() * (gold > 0 ? 2 : 1); score += pts;
             pop('+' + pts, topX + rand(-20, 20), by - 30, gold > 0 ? '#ffd500' : '#fff', 22);
-            if(combo % 4 === 0 && mult() > 1){ pop(T.combo + ' x' + mult(), W/2, 130, '#00e5ff', 30); beep(988, .1, 'triangle', .05); }
-            beep(480 + Math.min(combo, 16) * 35, .07, 'square', .045, 880 + Math.min(combo, 16) * 35);
+            if(combo % 4 === 0 && mult() > 1){ pop(T.combo + ' x' + mult(), W/2, 130, '#00e5ff', 30); sfx.combo(); }
+            sfx.catch(combo);
             continue;
           }
           if(it.y > H + 40){
@@ -2870,10 +2943,10 @@ function initHolyArcade(){
       if((e.key === ' ' || e.key === 'Enter') && (state === 'intro' || (state === 'over' && endT > 1.1)) && !(e.target.closest && e.target.closest('button, form'))){ e.preventDefault(); start(); }
     };
     const onKeyUp = (e) => { if(e.key === 'ArrowLeft') keyL = 0; if(e.key === 'ArrowRight') keyR = 0; };
-    const onVis = () => { paused = document.hidden; last = 0; };
+    const onVis = () => { paused = document.hidden; last = 0; if(ac){ if(document.hidden) ac.suspend(); else if(sound) ac.resume(); } };
     document.addEventListener('keydown', onKey); document.addEventListener('keyup', onKeyUp); document.addEventListener('visibilitychange', onVis);
     function close(){
-      cancelAnimationFrame(loopId); wrap.remove();
+      cancelAnimationFrame(loopId); music.stop(); wrap.remove();
       document.removeEventListener('keydown', onKey); document.removeEventListener('keyup', onKeyUp); document.removeEventListener('visibilitychange', onVis);
       document.documentElement.style.overflow = prevOverflow;
       if(vidWasPlaying) heroVid.play().catch(() => {});
