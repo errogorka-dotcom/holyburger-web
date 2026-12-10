@@ -147,7 +147,7 @@ nav.links a.nav-link.active{color:var(--gold);}
 
 .hero-section{position:relative; overflow:hidden; padding-bottom:4rem;}
 .hero-halftone{position:absolute; inset:0; background-image:radial-gradient(circle, rgba(255,200,0,.15) 1.5px, transparent 1.7px); background-size:12px 12px; mask-image:linear-gradient(to bottom, black, transparent 88%); -webkit-mask-image:linear-gradient(to bottom, black, transparent 88%); will-change:transform;}
-.hero{position:relative; padding:3rem 0 1.5rem; display:grid; grid-template-columns:1.05fr 0.95fr; gap:2.5rem; align-items:center;}
+.hero{position:relative; padding:3rem var(--pad-x) 1.5rem; display:grid; grid-template-columns:1.05fr 0.95fr; gap:2.5rem; align-items:center;}
 .stamp{display:inline-flex; align-items:center; gap:0.5rem; background:var(--red); color:#fff; font-family:var(--f-display); font-size:0.8rem; letter-spacing:0.06em; padding:0.5rem 1rem; border-radius:3px; margin-bottom:1.4rem; transform:rotate(-2deg); box-shadow:3px 3px 0 rgba(0,0,0,.5); text-transform:uppercase;}
 .hero h1{font-size:clamp(2.8rem,6.5vw,5rem); line-height:0.92; color:#fff; margin-bottom:1.1rem; letter-spacing:-0.005em;}
 .hero h1 .line{display:block; overflow:hidden;}
@@ -671,6 +671,42 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
 }
 @media (prefers-reduced-motion: reduce){ .limited-grid .item-card, .new-sticker, .limited-head .limited-stamp{animation:none !important;} }
 
+
+/* ===== Ajustes de conversión y legibilidad ===== */
+.nav-ig{display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border:1px solid var(--border); border-radius:10px; color:var(--text) !important;}
+.nav-ig svg{width:20px; height:20px;}
+.nav-ig:hover{border-color:var(--gold); color:var(--gold) !important;}
+.nav-cta{font-size:.9rem !important; padding:.6rem 1.2rem !important;}
+.hero-frame .hero-photo{aspect-ratio:4/5 !important;}
+@media (min-width:1001px){ .hero-frame{width:min(380px,100%);} }
+.hero-frame .hero-photo img{width:100%; height:100%; object-fit:cover; object-position:center top;}
+.hero-price{position:absolute; right:-22px; bottom:52px; width:96px; height:96px; border-radius:50%; background:var(--red); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; transform:rotate(8deg); box-shadow:4px 4px 0 rgba(0,0,0,.45); z-index:3; line-height:1;}
+.hero-price .amt{font-family:var(--f-heavy); font-size:1.8rem;}
+.hero-price .lbl{font-family:var(--f-display); font-size:.7rem; letter-spacing:.08em; margin-top:.2rem;}
+.local-video video{width:100%; height:100%; object-fit:cover; display:block;}
+.video-toggle{position:absolute; top:12px; right:12px; z-index:3; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,.4); background:rgba(0,0,0,.55); color:#fff; font-size:.8rem; display:grid; place-items:center; backdrop-filter:blur(6px);}
+.video-toggle[aria-pressed="true"] span{font-size:1rem;}
+.how-it-works{margin-top:1.6rem; padding:1.2rem 1.3rem; background:var(--surface-2); border:1px solid var(--border); border-left:4px solid var(--gold); border-radius:12px;}
+.how-it-works h3{font-size:1.3rem; color:var(--gold); margin-bottom:.6rem;}
+.how-it-works ul{margin:0; padding-left:1.1rem; display:flex; flex-direction:column; gap:.45rem; color:var(--text); font-size:.95rem;}
+.how-it-works strong{color:#fff;}
+.faq{margin-top:1rem; display:flex; flex-direction:column; gap:.5rem;}
+.faq details{background:var(--surface-2); border:1px solid var(--border); border-radius:10px; padding:.2rem 1rem;}
+.faq summary{cursor:pointer; padding:.7rem 0; font-weight:600; color:#fff; list-style:none; display:flex; justify-content:space-between; gap:1rem;}
+.faq summary::after{content:"+"; color:var(--gold); font-family:var(--f-heavy); font-size:1.2rem; transition:transform .25s ease;}
+.faq details[open] summary::after{transform:rotate(45deg);}
+.faq summary::-webkit-details-marker{display:none;}
+.faq p{margin:0 0 .9rem; color:var(--muted); font-size:.92rem;}
+.faq a{color:var(--gold); text-decoration:underline;}
+/* Contraste: grises más legibles, números del proceso visibles, capas de la anatomía legibles */
+:root{--muted:#d0c9cd; --muted-dim:#a8a1a7;}
+.proceso-step-num{color:rgba(255,200,0,.22) !important;}
+.anat-step{opacity:.6;}
+.item-tagline{font-size:1rem;}
+.side-desc, .item-desc{font-size:.92rem;}
+@media (max-width:1000px){ .nav-cta{display:none;} }
+@media (max-width:640px){ .hero-price{right:-8px; bottom:46px; width:84px; height:84px;} }
+
 /* RESPONSIVE */
 @media (max-width:1000px){
   .hero, .story, .info-grid, .two-col, .founders-grid, .footer-grid{grid-template-columns:1fr;}
@@ -694,7 +730,7 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
 @media (max-width:640px){
   :root{--pad-x:1.15rem;}
   .pad{padding:4.5rem 0;}
-  .hero{padding:2rem 0 1rem; gap:2rem;}
+  .hero{padding:2rem var(--pad-x) 1rem; gap:2rem;}
   .hero-frame{transform:rotate(-2deg); width:min(300px,90vw);}
   .award-seal{left:-18px; top:18px; width:92px; height:92px;}
   .award-seal-core{font-size:1.6rem;}
@@ -766,7 +802,8 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
   var root = document.documentElement;
   if(!intro) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduce){ intro.style.display = 'none'; return; }
+  var seen = false; try{ seen = sessionStorage.getItem('holyIntro') === '1'; sessionStorage.setItem('holyIntro','1'); }catch(e){}
+  if(reduce || seen){ intro.style.display = 'none'; return; }
   root.classList.add('intro-on');
   root.style.overflow = 'hidden';
   var closed = false;
@@ -799,7 +836,7 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
   var skip = document.getElementById('introSkip');
   if(skip) skip.addEventListener('click', closeIntro);
   document.addEventListener('keydown', closeIntro, { once:true });
-  setTimeout(closeIntro, 1800);
+  setTimeout(closeIntro, 900);
 })();
 </script>
 
@@ -847,17 +884,17 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
     <nav class="links" id="navMenu" aria-label="Navigation principale">
       <button class="mobile-close" id="navClose" aria-label="Fermer le menu">✕</button>
       <a href="#menu" class="nav-link">La Carte</a>
-      <a href="#historia" class="nav-link">Histoire</a>
-      <a href="#proceso" class="nav-link">Savoir-faire</a>
+      <a href="#ubicacion" class="nav-link">Nous trouver</a>
       <a href="#local" class="nav-link">Le Lieu</a>
+      <a href="#historia" class="nav-link">Histoire</a>
       <a href="#opiniones" class="nav-link">Avis</a>
-      <a href="#ubicacion" class="nav-link">Accès</a>
       <a href="../index.html" class="lang-switch" hreflang="es" lang="es" aria-label="Ver la web en español">ES</a>
       <div class="status-chip">
         <span class="status-dot" id="statusDot"></span>
         <span id="statusText">Vérification…</span>
       </div>
-      <a href="https://instagram.com/holyburgerirun" target="_blank" rel="noopener" class="btn btn-primary" style="font-size:0.85rem; padding:0.55rem 1.1rem;">Instagram</a>
+      <a href="https://instagram.com/holyburgerirun" target="_blank" rel="noopener" class="nav-ig" aria-label="Instagram de Holy" data-track="click_instagram_header_fr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a>
+      <a href="#ubicacion" class="btn btn-primary nav-cta" data-track="click_como_llegar_header_fr">Comment venir</a>
     </nav>
 
     <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">
@@ -882,28 +919,18 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
       <p class="tagline">« Viande maturée, feu réel et zéro chichi. »</p>
       <p class="lead">Viande maturée, pain brioche et sauces faites maison. Culture urbaine et produits premium, nés à Santiago Kalea, Irun — à 5 minutes de la frontière.</p>
       <div class="hero-actions">
-        <button class="btn btn-primary splash-btn" data-msg="Direct du four ! 🔥" data-track="click_ver_carta_fr" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Voir la carte</button>
-        <a href="#historia" class="btn btn-outline">Notre histoire</a>
-        <a href="#ubicacion" class="btn btn-outline" data-track="click_como_llegar_fr">Itinéraire</a>
+        <a href="#menu" class="btn btn-primary" data-track="click_ver_carta_fr">Voir la carte</a>
+        <a href="#ubicacion" class="btn btn-outline" data-track="click_como_llegar_fr">Comment venir</a>
       </div>
     </div>
     <div class="hero-media reveal">
       <div class="hero-frame">
         <div class="tape"></div>
-        <div class="photo-slot">
-          <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="../img/hero-video-poster.webp" aria-label="Des clients dégustent des burgers chez Holy, Irun">
-            <source src="../video/holy-hero.webm" type="video/webm">
-            <source src="../video/holy-hero.mp4" type="video/mp4">
-          </video>
+        <div class="photo-slot hero-photo">
+          <img src="../img/foto-premio.webp" alt="Holy Sh*t, le burger champion du Pays Basque et Top 15 d'Espagne 2026" width="900" height="1125" fetchpriority="high">
         </div>
-        <figcaption>C'est comme ça chez Holy <span class="rec-dot" aria-hidden="true"></span></figcaption>
-        <div class="award-seal" aria-label="Best Burger Spain 2026 : meilleur burger du Pays Basque">
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <defs><path id="sealCircle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
-            <text><textPath href="#sealCircle" textLength="284" lengthAdjust="spacingAndGlyphs">BEST BURGER SPAIN 2026 · Nº1 PAYS BASQUE · TOP 15 ·</textPath></text>
-          </svg>
-          <span class="award-seal-core">#1</span>
-        </div>
+        <figcaption>Holy Sh*t · champion du Pays Basque</figcaption>
+        <div class="hero-price"><span class="amt">16€</span><span class="lbl">avec frites</span></div>
       </div>
     </div>
   </div>
@@ -912,83 +939,10 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
 <!-- STATS -->
 <section class="stats-strip" aria-label="Distinctions">
   <div class="container stats-grid">
-    <div class="stat-item"><div class="stat-num" data-count="1" data-prefix="#">#1</div><div class="stat-label">Meilleur burger Pays Basque</div></div>
+    <div class="stat-item"><div class="stat-num">#1</div><div class="stat-label">Meilleur burger Pays Basque</div></div>
     <div class="stat-item"><div class="stat-num">TOP 15</div><div class="stat-label">National Espagne</div></div>
-    <div class="stat-item"><div class="stat-num" data-count="430" data-suffix="+">430+</div><div class="stat-label">Restaurants en lice</div></div>
-    <div class="stat-item"><div class="stat-num">4.7/5</div><div class="stat-label">163+ avis Google</div></div>
-  </div>
-</section>
-
-<!-- HISTORIA -->
-<section class="container pad story" id="historia">
-  <div class="reveal">
-    <span class="eyebrow" style="font-family:var(--f-serif); font-style:italic; color:var(--gold); font-size:1rem; display:block; margin-bottom:0.8rem;">Qui sommes-nous</span>
-    <h2>DEUX D'IRUN, UN LOCAL À SANTIAGO KALEA ET PAS ENVIE DE FAIRE COMME TOUT LE MONDE</h2>
-    <p>Holy est né de deux jeunes entrepreneurs avec une idée simple : un burger d'auteur qui reste urbain, sans chichi et honnête.</p>
-    <p>Viande maturée sélectionnée pièce par pièce, pain brioche de boulanger et sauces préparées ici même chaque jour. On refuse l'industriel.</p>
-    <blockquote>Qualité, originalité et amour du produit. Cette obsession nous a menés au Top 15 espagnol.</blockquote>
-  </div>
-  <div class="bento reveal" id="bento">
-    <div class="bento-col">
-      <div class="bento-tile b5" style="aspect-ratio:900/1125">
-        <img src="../img/foto-premio.webp" alt="Holy Sh*t : Top 15 Espagne, champion du Pays Basque" width="900" height="1125" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="photo-fallback"><span class="icon">🏆</span><span class="label">PHOTO : PRIX</span></div>
-      </div>
-      <div class="bento-tile b2" style="aspect-ratio:720/570">
-        <img src="../img/holy-primer-dia.webp" alt="Les fondateurs de Holy en cuisine" width="720" height="570" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="photo-fallback"><span class="icon">👥</span><span class="label">PHOTO : FONDATEURS</span></div>
-      </div>
-    </div>
-    <div class="bento-col">
-      <div class="bento-tile b1" style="aspect-ratio:900/1200">
-        <img src="../img/foto-hamburguesa-apiladas.webp" alt="Burger artisanal Holy" width="900" height="1200" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="photo-fallback"><span class="icon">🍔</span><span class="label">PHOTO : BURGER ARTISANAL</span></div>
-        <span class="bento-sticker">100% MATURÉE</span>
-      </div>
-      <div class="bento-tile b4" aria-hidden="true">
-        <div class="bento-text">
-          <span class="big">DEPUIS 2022</span>
-          <span class="sm">· IRUN ·</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESO -->
-<section class="proceso pad" id="proceso">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">Notre savoir-faire</span>
-      <h2>QUATRE ÉTAPES, ZÉRO RACCOURCI</h2>
-      <p>Pas de secret. Juste de la matière première honnête, de la patience et un feu bien mené.</p>
-    </div>
-    <div class="proceso-grid">
-      <div class="proceso-step reveal">
-        <span class="proceso-step-num">01</span>
-        <div class="proceso-step-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4M8 4h8"/><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 12h10M7 16h6"/></svg></div>
-        <h3>Viande maturée</h3>
-        <p>On sélectionne la pièce une par une. 100% bœuf premium, avec la maturation juste pour que le goût explose.</p>
-      </div>
-      <div class="proceso-step reveal">
-        <span class="proceso-step-num">02</span>
-        <div class="proceso-step-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><path d="M6.5 6.5c1 1 2 1 3 0M14.5 17.5c1-1 2-1 3 0"/></svg></div>
-        <h3>Pain de boulanger</h3>
-        <p>Pain brioche artisanal, moelleux dedans, doré dehors. On le marque à la plancha avant de servir.</p>
-      </div>
-      <div class="proceso-step reveal">
-        <span class="proceso-step-num">03</span>
-        <div class="proceso-step-icon"><svg viewBox="0 0 24 24"><path d="M4 20V8l8-5 8 5v12"/><path d="M9 20v-6h6v6"/></svg></div>
-        <h3>Sauces maison</h3>
-        <p>Tout ce qui peut être fait maison l'est. Mayonnaises, confitures, assaisonnements. Rien d'industriel.</p>
-      </div>
-      <div class="proceso-step reveal">
-        <span class="proceso-step-num">04</span>
-        <div class="proceso-step-icon"><svg viewBox="0 0 24 24"><path d="M12 2c1 3 4 5 4 9a4 4 0 1 1-8 0c0-1 .5-2 1-3 0 2 1 3 2 3s1-1 1-2c0-3 0-5 0-7Z"/><path d="M12 22v-3"/></svg></div>
-        <h3>Feu réel</h3>
-        <p>Plancha bien chaude, cuisson précise, zéro précipitation. On finit au chalumeau quand la recette le demande.</p>
-      </div>
-    </div>
+    <div class="stat-item"><div class="stat-num">430+</div><div class="stat-label">Restaurants en lice</div></div>
+    <div class="stat-item"><div class="stat-num">4,7/5</div><div class="stat-label">163+ avis Google</div></div>
   </div>
 </section>
 
@@ -1086,7 +1040,57 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
       </div>
     </div>
 
-    <p class="menu-notice">Les burgers sont servis sans frites (+1€), sauf le Holy Sh*t, qui les inclut · Allergènes disponibles sur place (Règlement UE 1169/2011) · Prix TTC · Carte vivante, sujette à changement.</p>
+    <p class="menu-notice"><strong>Carte mise à jour en décembre 2026.</strong> Les burgers sont servis sans frites (+1€), sauf le Holy Sh*t, qui les inclut · Allergènes disponibles sur place (Règlement UE 1169/2011) · Prix TTC · Carte vivante, sujette à changement.</p>
+  </div>
+</section>
+
+<!-- UBICACIÓN -->
+<section class="pad" id="ubicacion">
+  <div class="container info-grid">
+    <div class="reveal">
+      <span class="eyebrow" style="font-family:var(--f-serif); font-style:italic; color:var(--gold); font-size:1rem; display:block; margin-bottom:0.8rem;">Quand venir</span>
+      <h2 style="font-size:2.4rem; color:#fff; margin-bottom:1.5rem;">HORAIRES</h2>
+      <div id="scheduleRows"></div>
+      <div class="how-it-works">
+        <h3>COMMENT ÇA MARCHE</h3>
+        <ul>
+          <li><strong>Vendredi et samedi :</strong> sans réservation, par ordre d'arrivée en salle et en terrasse.</li>
+          <li><strong>Mercredi, jeudi et dimanche :</strong> service tranquille, sans longue attente.</li>
+          <li><strong>À emporter :</strong> on prépare ta commande à retirer sur place, tout juste sortie de la plancha.</li>
+          <li><strong>Livraison :</strong> nous n'avons pas de livraison à domicile.</li>
+        </ul>
+      </div>
+      <div class="faq">
+        <details><summary>Où se garer ?</summary><p>Nous sommes en plein centre d'Irun et le stationnement dans la rue est limité. Le plus simple : les parkings publics du centre, en prévoyant un peu de marge.</p></details>
+        <details><summary>Avez-vous les informations sur les allergènes ?</summary><p>Oui, nous avons la fiche complète de chaque plat sur place. Demandez-la avant de commander et nous vous dirons ce que vous pouvez manger en toute sécurité. <a href="../alergenos.html">Plus d'infos (ES)</a></p></details>
+        <details><summary>La carte change-t-elle ?</summary><p>Oui : c'est une carte vivante et nous sortons régulièrement des nouveautés. La carte de ce site est la carte en vigueur ; la date de mise à jour figure en dessous.</p></details>
+      </div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow" style="font-family:var(--f-serif); font-style:italic; color:var(--gold); font-size:1rem; display:block; margin-bottom:0.8rem;">Comment venir</span>
+      <h2 style="font-size:2.4rem; color:var(--gold); margin-bottom:1.5rem;">OÙ NOUS TROUVER</h2>
+      <p style="font-size:1.15rem; color:#fff; margin-bottom:0.3rem; font-family:var(--f-display); letter-spacing:0.02em;">SANTIAGO KALEA, 27</p>
+      <p style="color:var(--muted); margin-bottom:1rem;">20304 Irun, Gipuzkoa (Pays Basque) · à 5 min de Hendaye</p>
+      <div class="loc-actions">
+        <a href="https://maps.google.com/?q=43.3412759,-1.7868546" target="_blank" rel="noopener" class="btn btn-primary" data-track="click_como_llegar_fr">Itinéraire</a>
+        <a href="https://instagram.com/holyburgerirun" target="_blank" rel="noopener" class="btn btn-outline" data-track="click_instagram_fr">@holyburgerirun</a>
+      </div>
+      <div class="nav-app-row">
+        <a href="https://maps.apple.com/?ll=43.3412759,-1.7868546&q=Holy" target="_blank" rel="noopener" class="nav-app-btn">Apple Maps</a>
+        <a href="https://waze.com/ul?ll=43.3412759,-1.7868546&navigate=yes" target="_blank" rel="noopener" class="nav-app-btn">Waze</a>
+        <button type="button" class="nav-app-btn" id="copyAddressBtn" data-address="Santiago Kalea, 27, 20304 Irun" aria-label="Copier l'adresse">
+          <span id="copyAddressText">Copier l'adresse</span>
+        </button>
+      </div>
+      <a href="https://search.google.com/local/writereview?placeid=ChIJ6xGPJQAJUQ0RCYyl2YRZp2U" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top:0.9rem; display:inline-block;">Laissez-nous un avis</a>
+      <div class="map-frame">
+        <button type="button" class="map-load" id="mapLoad" data-src="https://maps.google.com/maps?q=43.3412759,-1.7868546&t=&z=16&ie=UTF8&iwloc=&output=embed">
+          <span class="pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>
+          AFFICHER LE PLAN
+          <small>En cliquant, Google Maps se charge et peut utiliser ses propres cookies.</small>
+        </button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1102,15 +1106,18 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
     </div>
     <div class="container" style="padding:0;">
       <div class="local-scroll horizontal-track" id="localScroll">
+        <div class="local-card local-video reveal">
+          <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="../img/hero-video-poster.webp" aria-label="Des clients dégustent des burgers chez Holy, Irun">
+            <source src="../video/holy-hero.webm" type="video/webm">
+            <source src="../video/holy-hero.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="video-toggle" id="videoToggle" aria-label="Mettre la vidéo en pause" aria-pressed="false"><span aria-hidden="true">❚❚</span></button>
+          <div class="caption">C'est comme ça chez Holy<small>un jour comme les autres à Santiago Kalea</small></div>
+        </div>
         <div class="local-card reveal">
           <img src="../img/ambiente-1.webp" alt="Ambiance Holy Irun" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           <div class="photo-fallback"><span class="icon">📸</span><span class="label">PHOTO AMBIANCE 1</span></div>
           <div class="caption">L'ambiance<small>arcade, néons et bonne compagnie</small></div>
-        </div>
-        <div class="local-card reveal">
-          <img src="../img/ambiente-2.webp" alt="Ambiance Holy Irun — comptoir" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="photo-fallback"><span class="icon">📸</span><span class="label">PHOTO AMBIANCE 2</span></div>
-          <div class="caption">Le comptoir<small>là où tout commence</small></div>
         </div>
         <div class="local-card reveal">
           <img src="../img/alvarito-comiendo.webp" alt="Client qui déguste" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -1123,14 +1130,88 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
           <div class="caption">Les habitués<small>déjà comme en famille</small></div>
         </div>
         <div class="local-card reveal">
-          <img src="../img/foto-nachos.webp" alt="Nachos Holy gratinés au chalumeau" loading="lazy" style="object-position:50% 30%" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <img src="../img/foto-nachos.webp" alt="Gratiné au chalumeau dans la cuisine de Holy" loading="lazy" style="object-position:50% 30%" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           <div class="photo-fallback"><span class="icon">🧀</span><span class="label">PHOTO NACHOS</span></div>
-          <div class="caption">Nachos Holy<small>à partager (ou pas)</small></div>
+          <div class="caption">Au chalumeau<small>la touche finale, toujours à la minute</small></div>
         </div>
       </div>
     </div>
     <div class="container local-cta reveal">
       <a href="https://instagram.com/holyburgerirun" target="_blank" rel="noopener" class="btn btn-outline" data-track="click_instagram_fr">Voir plus sur Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section class="proceso pad" id="proceso">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Notre savoir-faire</span>
+      <h2>QUATRE ÉTAPES, ZÉRO RACCOURCI</h2>
+      <p>Pas de secret. Juste de la matière première honnête, de la patience et un feu bien mené.</p>
+    </div>
+    <div class="proceso-grid">
+      <div class="proceso-step reveal">
+        <span class="proceso-step-num">01</span>
+        <div class="proceso-step-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4M8 4h8"/><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M7 12h10M7 16h6"/></svg></div>
+        <h3>Viande maturée</h3>
+        <p>On sélectionne chaque pièce à la main. 100% bœuf premium, avec la maturation juste pour que le goût explose.</p>
+      </div>
+      <div class="proceso-step reveal">
+        <span class="proceso-step-num">02</span>
+        <div class="proceso-step-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/><path d="M6.5 6.5c1 1 2 1 3 0M14.5 17.5c1-1 2-1 3 0"/></svg></div>
+        <h3>Pain de boulanger</h3>
+        <p>Pain brioche artisanal, moelleux dedans, doré dehors. On le marque à la plancha avant de servir.</p>
+      </div>
+      <div class="proceso-step reveal">
+        <span class="proceso-step-num">03</span>
+        <div class="proceso-step-icon"><svg viewBox="0 0 24 24"><path d="M4 20V8l8-5 8 5v12"/><path d="M9 20v-6h6v6"/></svg></div>
+        <h3>Sauces maison</h3>
+        <p>Tout ce qui peut être fait maison l'est. Mayonnaises, confitures, assaisonnements. Rien d'industriel.</p>
+      </div>
+      <div class="proceso-step reveal">
+        <span class="proceso-step-num">04</span>
+        <div class="proceso-step-icon"><svg viewBox="0 0 24 24"><path d="M12 2c1 3 4 5 4 9a4 4 0 1 1-8 0c0-1 .5-2 1-3 0 2 1 3 2 3s1-1 1-2c0-3 0-5 0-7Z"/><path d="M12 22v-3"/></svg></div>
+        <h3>Feu réel</h3>
+        <p>Plancha bien chaude, cuisson précise, zéro précipitation. On finit au chalumeau quand la recette le demande.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORIA -->
+<section class="container pad story" id="historia">
+  <div class="reveal">
+    <span class="eyebrow" style="font-family:var(--f-serif); font-style:italic; color:var(--gold); font-size:1rem; display:block; margin-bottom:0.8rem;">Qui sommes-nous</span>
+    <h2>DEUX D'IRUN, UN LOCAL À SANTIAGO KALEA ET PAS ENVIE DE FAIRE COMME TOUT LE MONDE</h2>
+    <p>Holy est né de deux jeunes entrepreneurs avec une idée simple : un burger d'auteur qui reste urbain, sans chichi et honnête.</p>
+    <p>Viande maturée sélectionnée pièce par pièce, pain brioche de boulanger et sauces préparées ici même chaque jour. On refuse l'industriel.</p>
+    <blockquote>Qualité, originalité et amour du produit. Cette obsession nous a menés au Top 15 espagnol.</blockquote>
+  </div>
+  <div class="bento reveal" id="bento">
+    <div class="bento-col">
+      <div class="bento-tile b5" style="aspect-ratio:640/813">
+        <img src="../img/ambiente-2.webp" alt="Le comptoir de Holy à Irun" width="640" height="813" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-fallback"><span class="icon">📸</span><span class="label">PHOTO : LE COMPTOIR</span></div>
+        <span class="bento-sticker">LE COMPTOIR</span>
+      </div>
+      <div class="bento-tile b2" style="aspect-ratio:720/570">
+        <img src="../img/holy-primer-dia.webp" alt="Les fondateurs de Holy en cuisine" width="720" height="570" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-fallback"><span class="icon">👥</span><span class="label">PHOTO : FONDATEURS</span></div>
+      </div>
+    </div>
+    <div class="bento-col">
+      <div class="bento-tile b1" style="aspect-ratio:900/1200">
+        <img src="../img/foto-hamburguesa-apiladas.webp" alt="Burger artisanal Holy" width="900" height="1200" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-fallback"><span class="icon">🍔</span><span class="label">PHOTO : BURGER ARTISANAL</span></div>
+        <span class="bento-sticker">100% MATURÉE</span>
+      </div>
+      <div class="bento-tile b4" aria-hidden="true">
+        <div class="bento-text">
+          <span class="big">DEPUIS 2022</span>
+          <span class="sm">· IRUN ·</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -1165,57 +1246,6 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
   </div>
   <div class="review-viewport">
     <div class="review-track" id="reviewTrack"></div>
-  </div>
-</section>
-
-<!-- MANIFESTO -->
-<section class="manifesto">
-  <div class="manifesto-inner reveal">
-    <span class="eyebrow">Notre manifeste</span>
-    <h2><span>FAITE AVEC MÉTIER</span></h2>
-    <p>On ne croit pas aux burgers en plastique. On croit à la viande bien maturée, à la sauce qu'on prépare tranquillement et à la bouchée qui te donne envie de la suivante.</p>
-    <p>C'est l'idée de Holy : cuisine d'auteur sans filtre, dans le quartier qui nous a vus grandir.</p>
-    <p class="manifesto-em">Du quartier à Irun. D'Irun au Top 15 d'Espagne.</p>
-    <div class="damero-bottom" aria-hidden="true"></div>
-  </div>
-</section>
-
-<!-- UBICACIÓN -->
-<section class="pad" id="ubicacion">
-  <div class="container info-grid">
-    <div class="reveal">
-      <span class="eyebrow" style="font-family:var(--f-serif); font-style:italic; color:var(--gold); font-size:1rem; display:block; margin-bottom:0.8rem;">Quand venir</span>
-      <h2 style="font-size:2.4rem; color:#fff; margin-bottom:1.5rem;">HORAIRES</h2>
-      <div id="scheduleRows"></div>
-      <p style="color:var(--muted); font-size:0.85rem; margin-top:1rem; font-style:italic; font-family:var(--f-serif);">
-        Vendredi et samedi, pas de réservation : ordre d'arrivée.
-      </p>
-    </div>
-    <div class="reveal">
-      <span class="eyebrow" style="font-family:var(--f-serif); font-style:italic; color:var(--gold); font-size:1rem; display:block; margin-bottom:0.8rem;">Comment venir</span>
-      <h2 style="font-size:2.4rem; color:var(--gold); margin-bottom:1.5rem;">OÙ NOUS TROUVER</h2>
-      <p style="font-size:1.15rem; color:#fff; margin-bottom:0.3rem; font-family:var(--f-display); letter-spacing:0.02em;">SANTIAGO KALEA, 27</p>
-      <p style="color:var(--muted); margin-bottom:1rem;">20304 Irun, Gipuzkoa (Pays Basque) · à 5 min de Hendaye</p>
-      <div class="loc-actions">
-        <a href="https://maps.google.com/?q=43.3412759,-1.7868546" target="_blank" rel="noopener" class="btn btn-primary" data-track="click_como_llegar_fr">Itinéraire</a>
-        <a href="https://instagram.com/holyburgerirun" target="_blank" rel="noopener" class="btn btn-outline" data-track="click_instagram_fr">@holyburgerirun</a>
-      </div>
-      <div class="nav-app-row">
-        <a href="https://maps.apple.com/?ll=43.3412759,-1.7868546&q=Holy" target="_blank" rel="noopener" class="nav-app-btn">Apple Maps</a>
-        <a href="https://waze.com/ul?ll=43.3412759,-1.7868546&navigate=yes" target="_blank" rel="noopener" class="nav-app-btn">Waze</a>
-        <button type="button" class="nav-app-btn" id="copyAddressBtn" data-address="Santiago Kalea, 27, 20304 Irun" aria-label="Copier l'adresse">
-          <span id="copyAddressText">Copier l'adresse</span>
-        </button>
-      </div>
-      <a href="https://search.google.com/local/writereview?placeid=ChIJ6xGPJQAJUQ0RCYyl2YRZp2U" target="_blank" rel="noopener" class="btn btn-outline" style="margin-top:0.9rem; display:inline-block;">Laissez-nous un avis</a>
-      <div class="map-frame">
-        <button type="button" class="map-load" id="mapLoad" data-src="https://maps.google.com/maps?q=43.3412759,-1.7868546&t=&z=16&ie=UTF8&iwloc=&output=embed">
-          <span class="pin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>
-          AFFICHER LE PLAN
-          <small>En cliquant, Google Maps se charge et peut utiliser ses propres cookies.</small>
-        </button>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1339,7 +1369,7 @@ const PRODUCTS = {
     { id:'will', name:'Will Smith', price:15, badge:'Best-seller', badgeColor:'#FFC800', theme:'prince', tagline:'Le prince du pulled pork.', desc:"Edam, pulled pork, oignons frits croustillants et sauce caramel onion.", img:'../img/will.webp' },
     { id:'tony', name:'Tony Montana', price:16, badge:null, limited:true, theme:'miami', tagline:'Le patron de la carte.', desc:"Fromage fumé, poitrine cuite à basse température, grana padano, mayonnaise à la truffe et pommes paille.", img:null },
     { id:'vito', name:'Vito Scaletta', price:16, badge:null, limited:true, theme:'italia', tagline:'Recette de famille, accent italien.', desc:"Fromage fumé, oignons caramélisés, parmesan, pesto, mozzarella fraîche et réduction de vinaigre balsamique.", img:null },
-    { id:'pvp', name:'PVP', price:12, badge:null, limited:true, theme:'cartoon', sub:'Pollo Vaca Pollo', tagline:'Pollo, Vaca, Pollo : un dessin animé entre deux pains.', desc:"Haut de cuisse de poulet, cheddar et mayonnaise kimchi.", img:null }
+    { id:'pvp', name:'PVP', price:12, badge:null, limited:true, theme:'cartoon', sub:'Pollo Vaca Pollo', tagline:'Pollo, Vaca, Pollo : un dessin animé entre deux pains.', desc:"Il porte le nom de la série, mais ici c'est le poulet qui commande : haut de cuisse de poulet, cheddar et mayonnaise kimchi.", img:null }
   ],
   sides: [
     { name:'Frites 2 sauces', desc:'Portion de frites avec deux sauces au choix.', price:7 },
@@ -1914,7 +1944,7 @@ function initHeroVideo(){
   if(!v) return;
   if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){ v.removeAttribute('autoplay'); v.pause(); return; }
   if('IntersectionObserver' in window){
-    new IntersectionObserver(([e]) => { if(e.isIntersecting){ const p = v.play(); if(p && p.catch) p.catch(()=>{}); } else v.pause(); }).observe(v);
+    new IntersectionObserver(([e]) => { if(e.isIntersecting){ if(v.dataset.userPaused === '1') return; const p = v.play(); if(p && p.catch) p.catch(()=>{}); } else v.pause(); }).observe(v);
   }
 }
 
@@ -1957,6 +1987,23 @@ function initCardFx(){
   }
 }
 
+
+/* Pausa del vídeo del local (accesibilidad: control visible del movimiento) */
+function initVideoToggle(){
+  const btn = document.getElementById('videoToggle');
+  const v = document.querySelector('.local-video video');
+  if(!btn || !v) return;
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const paused = btn.getAttribute('aria-pressed') === 'true';
+    if(paused){ v.dataset.userPaused = ''; const p = v.play(); if(p && p.catch) p.catch(()=>{}); }
+    else { v.dataset.userPaused = '1'; v.pause(); }
+    btn.setAttribute('aria-pressed', String(!paused));
+    btn.setAttribute('aria-label', paused ? 'Mettre la vidéo en pause' : 'Lire la vidéo');
+    btn.querySelector('span').textContent = paused ? '❚❚' : '►';
+  });
+}
+
 /* Ejecuta cada init de forma aislada: si uno falla, el resto sigue funcionando */
 function safe(fn){ try{ fn(); } catch(err){ console.error('[Holy]', fn.name, err); } }
 
@@ -1985,6 +2032,7 @@ function bootHoly(){
   safe(initHorizontalScroll);
   safe(initBurgerDialog);
   safe(initCardFx);
+  safe(initVideoToggle);
   safe(initAnatomy);
   safe(initFloatCta);
   safe(initMapLoad);
