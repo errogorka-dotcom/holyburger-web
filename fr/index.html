@@ -540,23 +540,37 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
 .theme-fx{position:absolute; inset:0; pointer-events:none; z-index:2;}
 /* Holy Sh*t — halo dorado */
 .t-halo .theme-fx{background:radial-gradient(ellipse 34% 9% at 50% 14%, transparent 62%, rgba(255,200,0,.9) 66%, rgba(255,200,0,.25) 74%, transparent 80%); opacity:0; transform:translateY(-14px); transition:opacity .5s ease, transform .6s cubic-bezier(.16,1,.3,1);}
-.t-halo:hover .theme-fx, .t-halo:focus-visible .theme-fx{opacity:1; transform:none; animation:haloFloat 2.4s ease-in-out infinite;}
-.t-halo:hover{box-shadow:0 0 0 2px var(--gold), 0 0 40px rgba(255,200,0,.35), 8px 8px 0 rgba(0,0,0,.5) !important;}
+.t-halo:hover .theme-fx, .t-halo:focus-visible .theme-fx, .t-halo.fx-on .theme-fx{opacity:1; transform:none; animation:haloFloat 2.4s ease-in-out infinite;}
+.t-halo:hover, .t-halo.fx-on{box-shadow:0 0 0 2px var(--gold), 0 0 40px rgba(255,200,0,.35), 8px 8px 0 rgba(0,0,0,.5) !important;}
 @keyframes haloFloat{50%{transform:translateY(-6px);}}
 /* Abella Danger — cinta de peligro */
 .t-danger .theme-fx{top:auto; bottom:14%; height:26px; inset-inline:-10%; background:repeating-linear-gradient(-45deg,#111 0 14px,var(--gold) 14px 28px); transform:translateX(-110%) rotate(-4deg); transition:transform .55s cubic-bezier(.16,1,.3,1); box-shadow:0 3px 10px rgba(0,0,0,.35);}
 .t-danger .theme-fx::after{content:"DANGER · DANGER · DANGER · DANGER · DANGER"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family:var(--f-heavy); font-size:.8rem; letter-spacing:.15em; color:#fff; text-shadow:0 0 3px #000; white-space:nowrap;}
-.t-danger:hover .theme-fx, .t-danger:focus-visible .theme-fx{transform:translateX(0) rotate(-4deg);}
+.t-danger:hover .theme-fx, .t-danger:focus-visible .theme-fx, .t-danger.fx-on .theme-fx{transform:translateX(0) rotate(-4deg);}
 /* Emmy — vinilo que asoma y gira */
 .t-vinyl .theme-fx{inset:auto; width:34%; aspect-ratio:1; right:-9%; top:-9%; border-radius:50%; background:radial-gradient(circle, var(--red) 0 15%, #111 16% 18%, transparent 19%), repeating-radial-gradient(circle, #1b1b1b 0 2px, #262626 2px 4px); box-shadow:0 6px 18px rgba(0,0,0,.35); transform:translate(40%,-40%); opacity:0; transition:transform .6s cubic-bezier(.16,1,.3,1), opacity .3s ease;}
-.t-vinyl:hover .theme-fx, .t-vinyl:focus-visible .theme-fx{opacity:1; transform:none; animation:spin 3s linear infinite;}
+.t-vinyl:hover .theme-fx, .t-vinyl:focus-visible .theme-fx, .t-vinyl.fx-on .theme-fx{opacity:1; transform:none; animation:spin 3s linear infinite;}
 @keyframes spin{to{rotate:360deg;}}
 /* Donald Trump — brillo dorado */
-.t-gold .theme-fx{background:linear-gradient(105deg, transparent 35%, rgba(255,215,90,.55) 48%, rgba(255,255,255,.7) 50%, transparent 62%); transform:translateX(-120%);}
-.t-gold:hover .theme-fx, .t-gold:focus-visible .theme-fx{transition:transform .9s cubic-bezier(.16,1,.3,1); transform:translateX(120%);}
+.t-gold .theme-fx{background:linear-gradient(105deg, transparent 30%, rgba(255,205,60,.55) 42%, rgba(255,250,220,.7) 50%, rgba(255,205,60,.55) 58%, transparent 70%), radial-gradient(ellipse at 50% 60%, rgba(255,190,0,.28), rgba(255,170,0,.12) 60%, transparent 80%); background-size:250% 100%, 100% 100%; background-position:150% 0, center; background-repeat:no-repeat; opacity:0; transition:opacity .3s ease;}
+.t-gold .theme-fx::before, .t-gold .theme-fx::after{content:""; position:absolute; inset:0; opacity:0; transition:opacity .3s ease;}
+.t-gold .theme-fx::before{background-image:radial-gradient(3px 3px at 15px 20px,#ffcc00 60%,transparent 62%), radial-gradient(2.5px 2.5px at 62px 72px,#ffe680 60%,transparent 62%), radial-gradient(3.5px 3.5px at 96px 34px,#e6a800 60%,transparent 62%), radial-gradient(2px 2px at 40px 100px,#fff6c4 60%,transparent 62%), radial-gradient(3px 1.5px at 80px 6px,#ffc400 60%,transparent 62%); background-size:110px 110px;}
+.t-gold .theme-fx::after{background-image:radial-gradient(4px 4px at 30px 50px,#ffd23f 60%,transparent 62%), radial-gradient(3px 3px at 120px 10px,#fff3b0 60%,transparent 62%), radial-gradient(4.5px 2.5px at 90px 120px,#e0a100 60%,transparent 62%); background-size:160px 160px;}
+.t-gold:hover .theme-fx, .t-gold:focus-visible .theme-fx, .t-gold.fx-on .theme-fx{opacity:1; animation:goldSweep 1.4s cubic-bezier(.4,0,.2,1) infinite;}
+.t-gold:hover .theme-fx::before, .t-gold:focus-visible .theme-fx::before, .t-gold.fx-on .theme-fx::before{opacity:1; animation:goldRain 2s linear infinite;}
+.t-gold:hover .theme-fx::after, .t-gold:focus-visible .theme-fx::after, .t-gold.fx-on .theme-fx::after{opacity:.9; animation:goldRain2 3.2s linear infinite;}
+.t-gold:hover .item-thumb img, .t-gold:focus-visible .item-thumb img, .t-gold.fx-on .item-thumb img{filter:sepia(.5) saturate(2) brightness(1.08) hue-rotate(-12deg); transform:scale(1.08);}
+.t-gold:hover, .t-gold.fx-on{border-color:#ffd23f !important; box-shadow:0 0 0 2px #ffd23f, 0 0 44px rgba(255,190,0,.55), 8px 8px 0 rgba(0,0,0,.5) !important;}
+.t-gold:hover .item-name, .t-gold.fx-on .item-name{background:linear-gradient(90deg,#fff3b0,#ffc800,#fff3b0); -webkit-background-clip:text; background-clip:text; color:transparent;}
+@keyframes goldSweep{from{background-position:150% 0, center;} to{background-position:-50% 0, center;}}
+@keyframes goldRain{from{background-position:0 0;} to{background-position:14px 110px;}}
+@keyframes goldRain2{from{background-position:0 0;} to{background-position:-20px 160px;}}
+/* Milhouse — gafas redondas que caen sobre la burger */
+.t-clean .theme-fx{inset:auto; left:50%; top:30%; width:44%; aspect-ratio:2.6; margin-left:-22%; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 130 50'%3E%3Cg fill='rgba(190,230,255,.35)' stroke='%23111' stroke-width='6'%3E%3Ccircle cx='30' cy='25' r='21'/%3E%3Ccircle cx='100' cy='25' r='21'/%3E%3C/g%3E%3Cpath d='M51 22 q14 -10 28 0' fill='none' stroke='%23111' stroke-width='6'/%3E%3Cpath d='M9 20 L1 14 M121 20 L129 14' stroke='%23111' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M18 14 l8 -4 M88 14 l8 -4' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat; opacity:0; transform:translateY(-140%) rotate(-14deg); transition:transform .55s cubic-bezier(.2,1.7,.4,1), opacity .2s ease; filter:drop-shadow(0 6px 6px rgba(0,0,0,.25));}
+.t-clean:hover .theme-fx, .t-clean:focus-visible .theme-fx, .t-clean.fx-on .theme-fx{opacity:1; transform:translateY(0) rotate(-3deg);}
 /* Will Smith — corona del príncipe */
 .t-prince .theme-fx{inset:auto; top:8%; left:50%; width:58px; height:40px; margin-left:-29px; background:var(--gold); clip-path:polygon(0 100%,0 25%,22% 60%,50% 0,78% 60%,100% 25%,100% 100%); opacity:0; transform:translateY(-30px) rotate(-12deg); transition:transform .5s cubic-bezier(.2,1.6,.4,1), opacity .25s ease; filter:drop-shadow(2px 2px 0 var(--red));}
-.t-prince:hover .theme-fx, .t-prince:focus-visible .theme-fx{opacity:1; transform:translateY(0) rotate(-8deg);}
+.t-prince:hover .theme-fx, .t-prince:focus-visible .theme-fx, .t-prince.fx-on .theme-fx{opacity:1; transform:translateY(0) rotate(-8deg);}
 /* Ediciones limitadas: tarjeta tipográfica temática hasta tener foto */
 .dlg-np{display:block !important; padding:0;}
 .dlg-np .no-photo{width:100%; height:100%; min-height:320px; aspect-ratio:auto !important;}
@@ -569,12 +583,12 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
 .t-miami .no-photo{background:linear-gradient(180deg,#1a0b2e 0%,#5b1a6e 40%,#ff4f7b 72%,#ffb36b 100%);}
 .t-miami .no-photo .np-name{color:#fff; text-shadow:0 0 12px #ff4fd8, 0 0 30px #ff4fd8;}
 .t-miami .theme-fx{background:repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 3px, transparent 3px 9px); mask-image:linear-gradient(to top,#000 0 28%,transparent 30%); -webkit-mask-image:linear-gradient(to top,#000 0 28%,transparent 30%);}
-.t-miami:hover{box-shadow:0 0 0 2px #ff4fd8, 0 0 30px rgba(255,79,216,.45), 0 0 60px rgba(0,229,255,.2) !important;}
+.t-miami:hover, .t-miami.fx-on{box-shadow:0 0 0 2px #ff4fd8, 0 0 30px rgba(255,79,216,.45), 0 0 60px rgba(0,229,255,.2) !important;}
 /* Vito Scaletta — bandera italiana */
 .t-italia .no-photo{background:radial-gradient(circle at 30% 20%, #2a2a2a, #111 70%);}
 .t-italia .no-photo .np-name{color:#f3efe3; font-family:var(--f-serif); font-style:italic; font-weight:600; text-transform:none;}
 .t-italia .theme-fx{inset:auto 0 0 0; height:6px; background:linear-gradient(90deg,#009246 0 33.3%,#f1f2f1 33.3% 66.6%,#ce2b37 66.6%); transform:scaleX(.25); transform-origin:left; transition:transform .6s cubic-bezier(.16,1,.3,1);}
-.t-italia:hover .theme-fx, .t-italia:focus-visible .theme-fx{transform:scaleX(1);}
+.t-italia:hover .theme-fx, .t-italia:focus-visible .theme-fx, .t-italia.fx-on .theme-fx{transform:scaleX(1);}
 /* PVP — arcade */
 .t-arcade .no-photo{background:#06061a; background-image:linear-gradient(rgba(0,229,255,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(0,229,255,.12) 1px, transparent 1px); background-size:22px 22px;}
 .t-arcade .no-photo .np-name{color:#39ff14; letter-spacing:.12em; text-shadow:3px 3px 0 #ff2bd6;}
@@ -612,7 +626,7 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
 
 /* PVP: pollo pixel que se balancea y salta al pasar el ratón */
 .np-chicken{width:78px; height:auto; position:relative; z-index:3; image-rendering:pixelated; filter:drop-shadow(3px 3px 0 #ff2bd6); animation:chickIdle 1.6s ease-in-out infinite;}
-.t-cartoon:hover .np-chicken, .t-cartoon:focus-visible .np-chicken{animation:chickHop .5s ease-in-out infinite;}
+.t-cartoon:hover .np-chicken, .t-cartoon:focus-visible .np-chicken, .t-cartoon.fx-on .np-chicken{animation:chickHop .5s ease-in-out infinite;}
 .dlg-np .np-chicken{width:96px;}
 @keyframes chickIdle{50%{transform:rotate(-6deg) translateY(-1px);}}
 @keyframes chickHop{0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px) rotate(-8deg);}}
@@ -621,8 +635,8 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
   background-image:radial-gradient(2px 2px at 12px 18px,#fff 60%,transparent 61%), radial-gradient(1.6px 1.6px at 64px 52px,#fff 60%,transparent 61%), radial-gradient(2.4px 2.4px at 98px 10px,#fff 60%,transparent 61%), radial-gradient(1.4px 1.4px at 38px 88px,#fff 60%,transparent 61%), radial-gradient(2px 2px at 84px 104px,rgba(255,255,255,.85) 60%,transparent 61%);
   background-size:120px 120px; opacity:.85; animation:snowFall 7s linear infinite;}
 .np-snow::after{content:""; position:absolute; inset:0; background-image:radial-gradient(1.2px 1.2px at 20px 40px,#fff 60%,transparent 61%), radial-gradient(1px 1px at 70px 10px,#fff 60%,transparent 61%), radial-gradient(1.3px 1.3px at 50px 70px,#fff 60%,transparent 61%); background-size:80px 80px; opacity:.6; animation:snowFall2 11s linear infinite;}
-.t-miami:hover .np-snow{animation-duration:3.5s;}
-.t-miami:hover .np-snow::after{animation-duration:6s;}
+.t-miami:hover .np-snow, .t-miami.fx-on .np-snow{animation-duration:3.5s;}
+.t-miami:hover .np-snow::after, .t-miami.fx-on .np-snow::after{animation-duration:6s;}
 @keyframes snowFall{from{background-position:0 0;} to{background-position:24px 120px;}}
 @keyframes snowFall2{from{background-position:0 0;} to{background-position:-16px 80px;}}
 @media (prefers-reduced-motion: reduce){ .np-snow, .np-snow::after, .np-chicken{animation:none !important;} }
@@ -634,9 +648,34 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
 .t-cartoon .no-photo .np-sub{position:relative; z-index:3; font-family:var(--f-display); font-size:.95rem; letter-spacing:.14em; background:#111; color:#ffd500; padding:.2rem .7rem; border-radius:999px;}
 .t-cartoon .no-photo .np-price{color:#111; text-shadow:2px 2px 0 #ffd500;}
 .t-cartoon .no-photo .np-stamp{background:#ff4fa3; color:#fff; border:3px solid #111;}
-.t-cartoon:hover{box-shadow:0 0 0 3px #111, 8px 8px 0 #ff4fa3 !important;}
+.t-cartoon:hover, .t-cartoon.fx-on{box-shadow:0 0 0 3px #111, 8px 8px 0 #ff4fa3 !important;}
 .t-cartoon .np-chicken{filter:drop-shadow(3px 3px 0 rgba(0,0,0,.25)); image-rendering:auto;}
 .np-sub{display:block;}
+
+
+/* ===== NOVEDADES 2027: cartas coleccionables con borde holográfico, inclinación 3D y brillo que sigue al ratón ===== */
+@property --ang{syntax:"<angle>"; inherits:false; initial-value:0deg;}
+.limited-grid{perspective:1100px;}
+.limited-grid .item-card{position:relative; border:2px solid transparent; border-radius:18px; background:linear-gradient(var(--surface-3),var(--surface-3)) padding-box, conic-gradient(from var(--ang), #ff4fd8, #ffd500, #00e5ff, #39ff14, #ff4fd8) border-box; animation:holoSpin 6s linear infinite; transform-style:preserve-3d; transition:transform .25s cubic-bezier(.16,1,.3,1), box-shadow .3s ease;}
+.limited-grid .item-card.is-visible, .limited-grid .item-card{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));}
+.limited-grid .item-card:hover, .limited-grid .item-card.fx-on{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-6px) !important; box-shadow:0 30px 60px rgba(0,0,0,.55), 0 0 40px rgba(255,79,216,.25) !important;}
+.limited-grid .item-card::before{display:none;}
+.limited-grid .item-card .item-thumb{border-radius:16px 16px 0 0;}
+@keyframes holoSpin{to{--ang:360deg;}}
+.holo{position:absolute; inset:0; border-radius:16px; pointer-events:none; z-index:6; mix-blend-mode:color-dodge; opacity:0; transition:opacity .35s ease;
+  background:radial-gradient(circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.55), transparent 38%), linear-gradient(115deg, transparent 20%, rgba(255,79,216,.35) 35%, rgba(0,229,255,.35) 45%, rgba(255,213,0,.3) 55%, rgba(57,255,20,.25) 65%, transparent 80%); background-size:100% 100%, 300% 300%; background-position:center, var(--mx,50%) var(--my,50%);}
+.limited-grid .item-card:hover .holo, .limited-grid .item-card.fx-on .holo{opacity:.6;}
+.new-sticker{position:absolute; top:-14px; right:-12px; z-index:7; width:78px; height:78px; display:grid; place-items:center; text-align:center; font-family:var(--f-heavy); font-size:.95rem; line-height:1; color:#111; background:#ffd500; clip-path:polygon(50% 0,61% 12%,76% 6%,79% 22%,95% 25%,89% 40%,100% 50%,89% 60%,95% 75%,79% 78%,76% 94%,61% 88%,50% 100%,39% 88%,24% 94%,21% 78%,5% 75%,11% 60%,0 50%,11% 40%,5% 25%,21% 22%,24% 6%,39% 12%); transform:rotate(12deg) translateZ(40px); animation:stickerWobble 3s ease-in-out infinite; filter:drop-shadow(3px 3px 0 #ff2b4a);}
+@keyframes stickerWobble{50%{transform:rotate(4deg) scale(1.06) translateZ(40px);}}
+.card-no{position:absolute; top:12px; left:14px; z-index:7; font-family:var(--f-display); font-size:.8rem; letter-spacing:.18em; color:#fff; background:rgba(0,0,0,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); padding:.25rem .6rem; border-radius:999px; border:1px solid rgba(255,255,255,.25);}
+.limited-grid .item-thumb .np-stamp{font-size:.7rem;}
+.limited-head .limited-stamp{background:linear-gradient(90deg,#ff4fd8,#ff2b4a 40%,#ffd500); background-size:200% 100%; animation:stampShine 4s linear infinite;}
+@keyframes stampShine{to{background-position:-200% 0;}}
+@media (hover:none){
+  .limited-grid .item-card.fx-on .holo{opacity:.35; animation:holoDrift 3s ease-in-out infinite alternate;}
+  @keyframes holoDrift{from{background-position:center, 0% 0%;} to{background-position:center, 100% 100%;}}
+}
+@media (prefers-reduced-motion: reduce){ .limited-grid .item-card, .new-sticker, .limited-head .limited-stamp{animation:none !important;} }
 
 /* RESPONSIVE */
 @media (max-width:1000px){
@@ -1032,8 +1071,8 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
       </div>
       <div class="card-grid" id="burgersGrid"></div>
       <div class="limited-head reveal">
-        <span class="limited-stamp">★ ÉDITION LIMITÉE ★</span>
-        <p>Peu d'unités chaque semaine. Quand il n'y en a plus, il n'y en a plus.</p>
+        <span class="limited-stamp">★ NOUVEAUTÉS ★</span>
+        <p>Tout juste arrivés à la carte. Peu d'unités chaque semaine : quand il n'y en a plus, il n'y en a plus.</p>
       </div>
       <div class="card-grid limited-grid" id="limitedGrid"></div>
     </div>
@@ -1323,8 +1362,7 @@ const PRODUCTS = {
 
 /* Textos de interfaz (la versión FR tiene los suyos) */
 const UI = {
-  limited:'Édition limitée', limitedNote:'Quantités limitées chaque semaine', soon:'Cette semaine seulement',
-  classicsTitle:'Les classiques', limitedTitle:'Édition limitée', limitedSub:"Peu d'unités chaque semaine. Quand il n'y en a plus, il n'y en a plus."
+  limited:'Nouveau', limitedNote:'Nouveauté · quantités limitées', soon:'Quantités limitées', newSticker:'Nouveau !'
 };
 
 /* Avis traduits en français (les auteurs sont réels) */
@@ -1357,7 +1395,7 @@ const NP_ART = {
   miami:'<span class="np-snow" aria-hidden="true"></span>'
 };
 
-function burgerCard(b, i){
+function burgerCard(b, i, n, total){
   const thumb = b.img
     ? `<div class="item-thumb photo-slot" style="--thumb-bg:${IMG_BG[b.id] || '#f5f5f6'}">
         <img src="${b.img}" alt="${escapeHtml(b.name)}" loading="lazy" width="900" height="600" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -1375,6 +1413,7 @@ function burgerCard(b, i){
   return `
     <article class="item-card t-${b.theme || 'clean'}${b.featured ? ' featured' : ''}${b.limited ? ' limited' : ''} reveal" role="button" tabindex="0" data-idx="${i}" aria-label="Voir la fiche ${escapeHtml(b.name)}">
       ${thumb}
+      ${b.limited ? `<span class="new-sticker" aria-hidden="true">${escapeHtml(UI.newSticker)}</span><span class="card-no" aria-hidden="true">Nº ${String(n).padStart(2,'0')}/${String(total).padStart(2,'0')}</span><span class="holo" aria-hidden="true"></span>` : ''}
       <div class="item-body">
         ${b.featured ? '<span class="item-kicker">Le champion du Pays Basque</span>' : ''}
         <div class="item-top">
@@ -1392,7 +1431,8 @@ function renderBurgers(){
   const all = PRODUCTS.burgers.map((b, i) => ({ b, i }));
   document.getElementById('burgersGrid').innerHTML = all.filter(x => !x.b.limited).map(x => burgerCard(x.b, x.i)).join('');
   const lim = document.getElementById('limitedGrid');
-  if(lim) lim.innerHTML = all.filter(x => x.b.limited).map(x => burgerCard(x.b, x.i)).join('');
+  const nuevas = all.filter(x => x.b.limited);
+  if(lim) lim.innerHTML = nuevas.map((x, k) => burgerCard(x.b, x.i, k + 1, nuevas.length)).join('');
 }
 
 /* Ficha de detalle de cada burger (diálogo nativo, accesible y con cierre por Escape) */
@@ -1892,6 +1932,37 @@ function initTracking(){
   });
 }
 
+
+/* Tarjetas: inclinación 3D y brillo holográfico (ratón). En móvil, cada efecto se activa al pasar la tarjeta por el centro de la pantalla */
+function initCardFx(){
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+  if(reduce) return;
+  if(fine){
+    document.querySelectorAll('.limited-grid .item-card').forEach(card => {
+      let raf = null;
+      card.addEventListener('pointermove', (e) => {
+        if(raf) return;
+        raf = requestAnimationFrame(() => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          card.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+          card.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+          card.style.setProperty('--ry', ((x - .5) * 14).toFixed(2) + 'deg');
+          card.style.setProperty('--rx', ((.5 - y) * 12).toFixed(2) + 'deg');
+          raf = null;
+        });
+      });
+      card.addEventListener('pointerleave', () => { ['--mx','--my','--rx','--ry'].forEach(v => card.style.removeProperty(v)); });
+    });
+  } else if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => en.target.classList.toggle('fx-on', en.isIntersecting));
+    }, { rootMargin:'-38% 0px -38% 0px', threshold:0 });
+    document.querySelectorAll('#menu .item-card').forEach(c => io.observe(c));
+  }
+}
+
 /* Ejecuta cada init de forma aislada: si uno falla, el resto sigue funcionando */
 function safe(fn){ try{ fn(); } catch(err){ console.error('[Holy]', fn.name, err); } }
 
@@ -1919,6 +1990,7 @@ function bootHoly(){
   safe(initMagnetic);
   safe(initHorizontalScroll);
   safe(initBurgerDialog);
+  safe(initCardFx);
   safe(initAnatomy);
   safe(initFloatCta);
   safe(initMapLoad);
