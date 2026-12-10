@@ -515,6 +515,7 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
   .anat-sticky{position:static;}
   .anat-img-wrap{width:min(260px,72vw); margin:0 auto;}
   .anat-img-wrap img{width:100%; max-height:none;}
+  .anat-stack{height:auto !important; width:100%;}
   .anat-step{opacity:1;}
   .anat-visual{order:-1;}
 }
@@ -753,6 +754,24 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
 .status-chip.is-closed #statusText{color:#ffb3bd; text-shadow:0 0 6px rgba(255,59,78,.6);}
 @media (prefers-reduced-motion: reduce){ .vf-rec b, .rec-dot, .vf-focus, .status-chip #statusText{animation:none !important;} }
 @media (max-width:640px){ .receipt{transform:none; max-width:none;} .viewfinder{inset:8px; font-size:.6rem;} .vf-focus{display:none;} }
+
+
+/* Anatomía por capas: montada al llegar, se desmonta al hacer scroll */
+.anat-stack{position:relative; aspect-ratio:412/908; height:calc(100vh - 210px); max-height:860px; border-radius:8px;}
+.anat-layer{position:absolute; left:0; width:100%; object-fit:fill; will-change:transform; transform:translateY(var(--ty,0));}
+@media (max-width:1000px){ .anat-stack{height:auto; width:100%;} }
+
+/* Holy Arcade */
+.arcade{position:fixed; inset:0; z-index:12000; display:grid; place-items:center; background:rgba(5,5,10,.82); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); animation:dlgIn .35s cubic-bezier(.16,1,.3,1);}
+.arcade-box{width:min(380px,94vw); background:#14121c; border:3px solid #ffd500; border-radius:18px; padding:10px; box-shadow:0 0 0 4px #111, 0 0 50px rgba(255,213,0,.25), 10px 10px 0 #ff2b4a;}
+.arcade-top{display:flex; justify-content:space-between; align-items:center; padding:4px 6px 10px; font-family:var(--f-heavy); color:#ffd500; letter-spacing:.08em;}
+.arcade-x{width:34px; height:34px; border-radius:50%; border:2px solid #ffd500; background:none; color:#ffd500; font-weight:700;}
+.arcade canvas{display:block; width:100%; height:auto; border-radius:10px; touch-action:none; cursor:pointer;}
+.arcade-help{margin:.6rem .2rem 0; font-size:.75rem; color:var(--muted); text-align:center;}
+/* Modo santo */
+html.holy-mode body::before{content:""; position:fixed; left:50%; top:-60px; width:min(520px,90vw); height:120px; transform:translateX(-50%); border-radius:50%; border:10px solid #ffd500; box-shadow:0 0 40px #ffd500, 0 0 90px rgba(255,213,0,.6), inset 0 0 30px rgba(255,213,0,.6); z-index:13000; pointer-events:none; animation:haloDrop 3.2s cubic-bezier(.16,1,.3,1) forwards;}
+html.holy-mode body::after{background:radial-gradient(ellipse at 50% 0%, rgba(255,213,0,.35), transparent 60%) !important; opacity:1 !important; mix-blend-mode:screen !important; transition:opacity .6s;}
+@keyframes haloDrop{0%{transform:translate(-50%,-120px); opacity:0;} 20%{transform:translate(-50%,90px); opacity:1;} 80%{transform:translate(-50%,80px); opacity:1;} 100%{transform:translate(-50%,-140px); opacity:0;}}
 
 /* RESPONSIVE */
 @media (max-width:1000px){
@@ -1017,7 +1036,15 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
     <div class="anat-visual">
       <div class="anat-sticky">
         <div class="anat-img-wrap">
-          <img src="../img/anatomia-holy.webp" alt="Les couches du Holy Sh*t : pain brioche, sauces, kikos, bacon, cheddar et viande" loading="lazy" width="412" height="908">
+          <div class="anat-stack" role="img" aria-label="Les couches du Holy Sh*t : pain brioche, sauces, kikos, bacon, cheddar et viande">
+            <img class="anat-layer" src="../img/anatomia/1-pan.webp" alt="" aria-hidden="true" loading="lazy" data-dy="0.1107" style="top:0.000%; height:21.145%; z-index:1">
+            <img class="anat-layer" src="../img/anatomia/2-salsa.webp" alt="" aria-hidden="true" loading="lazy" data-dy="0.0942" style="top:21.145%; height:8.811%; z-index:2">
+            <img class="anat-layer" src="../img/anatomia/3-kikos.webp" alt="" aria-hidden="true" loading="lazy" data-dy="0.0369" style="top:29.956%; height:10.573%; z-index:3">
+            <img class="anat-layer" src="../img/anatomia/4-bacon.webp" alt="" aria-hidden="true" loading="lazy" data-dy="-0.0072" style="top:40.529%; height:14.317%; z-index:4">
+            <img class="anat-layer" src="../img/anatomia/5-cheddar.webp" alt="" aria-hidden="true" loading="lazy" data-dy="-0.0402" style="top:54.846%; height:9.692%; z-index:5">
+            <img class="anat-layer" src="../img/anatomia/6-carne.webp" alt="" aria-hidden="true" loading="lazy" data-dy="-0.0765" style="top:64.537%; height:12.996%; z-index:6">
+            <img class="anat-layer" src="../img/anatomia/7-base.webp" alt="" aria-hidden="true" loading="lazy" data-dy="-0.1107" style="top:77.533%; height:22.467%; z-index:7">
+          </div>
           <span class="anat-marker" aria-hidden="true"></span>
         </div>
       </div>
@@ -1184,27 +1211,27 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
     <div class="container" style="padding:0;">
       <div class="local-scroll horizontal-track" id="localScroll">
         <div class="local-card reveal">
-          <img src="../img/ambiente-1.webp" alt="Ambiance Holy Irun" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <img src="../img/ambiente-1.webp" srcset="../img/ambiente-1-480.webp 480w, ../img/ambiente-1.webp 640w" sizes="(max-width:640px) 85vw, 420px" alt="Ambiance Holy Irun" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           <div class="photo-fallback"><span class="icon">📸</span><span class="label">PHOTO AMBIANCE 1</span></div>
           <div class="caption">L'ambiance<small>arcade, néons et bonne compagnie</small></div>
         </div>
         <div class="local-card reveal">
-          <img src="../img/ambiente-2.webp" alt="Ambiance Holy Irun — comptoir" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <img src="../img/ambiente-2.webp" srcset="../img/ambiente-2-480.webp 480w, ../img/ambiente-2.webp 640w" sizes="(max-width:640px) 85vw, 420px" alt="Ambiance Holy Irun — comptoir" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           <div class="photo-fallback"><span class="icon">📸</span><span class="label">PHOTO AMBIANCE 2</span></div>
           <div class="caption">Le comptoir<small>là où tout commence</small></div>
         </div>
         <div class="local-card reveal">
-          <img src="../img/alvarito-comiendo.webp" alt="Client qui déguste" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <img src="../img/alvarito-comiendo.webp" srcset="../img/alvarito-comiendo-480.webp 480w, ../img/alvarito-comiendo.webp 900w" sizes="(max-width:640px) 85vw, 420px" alt="Client qui déguste" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           <div class="photo-fallback"><span class="icon">📸</span><span class="label">PHOTO CLIENT</span></div>
           <div class="caption">La première fois<small>tête de « je ne m'attendais pas à ça »</small></div>
         </div>
         <div class="local-card reveal">
-          <img src="../img/xabi-disfrutando.webp" alt="Xabi qui déguste chez Holy" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <img src="../img/xabi-disfrutando.webp" srcset="../img/xabi-disfrutando-480.webp 480w, ../img/xabi-disfrutando.webp 640w" sizes="(max-width:640px) 85vw, 420px" alt="Xabi qui déguste chez Holy" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           <div class="photo-fallback"><span class="icon">📸</span><span class="label">PHOTO CLIENT</span></div>
           <div class="caption">Les habitués<small>déjà comme en famille</small></div>
         </div>
         <div class="local-card reveal">
-          <img src="../img/foto-nachos.webp" alt="Gratiné au chalumeau dans la cuisine de Holy" loading="lazy" style="object-position:50% 30%" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <img src="../img/foto-nachos.webp" srcset="../img/foto-nachos-480.webp 480w, ../img/foto-nachos.webp 900w" sizes="(max-width:640px) 85vw, 420px" alt="Gratiné au chalumeau dans la cuisine de Holy" loading="lazy" style="object-position:50% 30%" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           <div class="photo-fallback"><span class="icon">🧀</span><span class="label">PHOTO NACHOS</span></div>
           <div class="caption">Au chalumeau<small>la touche finale, toujours à la minute</small></div>
         </div>
@@ -1265,13 +1292,13 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
   <div class="bento reveal" id="bento">
     <div class="bento-col">
       <div class="bento-tile b5" style="aspect-ratio:900/1125">
-        <img src="../img/foto-premio.webp" alt="Holy Sh*t : Top 15 Espagne, champion du Pays Basque" width="900" height="1125" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <img src="../img/foto-premio.webp" srcset="../img/foto-premio-480.webp 480w, ../img/foto-premio.webp 900w" sizes="(max-width:640px) 46vw, 300px" alt="Holy Sh*t : Top 15 Espagne, champion du Pays Basque" width="900" height="1125" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
         <div class="photo-fallback"><span class="icon">🏆</span><span class="label">PHOTO : PRIX</span></div>
       </div>
     </div>
     <div class="bento-col">
       <div class="bento-tile b1" style="aspect-ratio:900/1200">
-        <img src="../img/foto-hamburguesa-apiladas.webp" alt="Burger artisanal Holy" width="900" height="1200" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <img src="../img/foto-hamburguesa-apiladas.webp" srcset="../img/foto-hamburguesa-apiladas-480.webp 480w, ../img/foto-hamburguesa-apiladas.webp 900w" sizes="(max-width:640px) 46vw, 300px" alt="Burger artisanal Holy" width="900" height="1200" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
         <div class="photo-fallback"><span class="icon">🍔</span><span class="label">PHOTO : BURGER ARTISANAL</span></div>
         <span class="bento-sticker">100% MATURÉE</span>
       </div>
@@ -1290,7 +1317,7 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
   <div class="container founders-grid">
     <div class="founders-photo reveal">
       <div class="polaroid-tape"></div>
-      <img src="../img/holy-primer-dia.webp" alt="Les fondateurs de Holy le premier jour" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <img src="../img/holy-primer-dia.webp" srcset="../img/holy-primer-dia-480.webp 480w, ../img/holy-primer-dia.webp 720w" sizes="(max-width:640px) 92vw, 560px" alt="Les fondateurs de Holy le premier jour" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
       <div class="photo-fallback"><span class="icon">👥</span><span class="label">PHOTO FONDATEURS</span></div>
     </div>
     <div class="founders-content reveal">
@@ -1452,6 +1479,10 @@ const PRODUCTS = {
     { name:'Glaces Yon Gallardo', desc:"Artisanales d'Irun. Demandez les parfums du jour !", price:5 }
   ]
 };
+
+/* Textos del Holy Arcade y del mensaje de consola */
+const ARCADE_TXT = { close:'Fermer', help:'Déplace l\'assiette avec le doigt, la souris ou les flèches. Échap pour quitter.', layers:'COUCHES', goal:'Attrape les ingrédients : 30 secondes', bonus:'★ L\'étoile Holy vaut 5', start:'TOUCHE POUR JOUER', best:'Ton record', brag:'Montre ton record au comptoir 😉', again:'TOUCHE POUR REJOUER' };
+const CONSOLE_TXT = 'Tu fouilles le code ? Viens goûter un Holy Sh*t à Santiago Kalea, 27.';
 
 /* Textos de interfaz (la versión FR tiene los suyos) */
 const UI = {
@@ -2094,6 +2125,159 @@ function initViewfinder(){
   requestAnimationFrame(tick);
 }
 
+
+/* Anatomía: posición de cada capa según el scroll (0 = montada, 1 = desmontada) */
+function initAnatomyExplode(){
+  const sec = document.getElementById('campeona');
+  const stack = document.querySelector('.anat-stack');
+  if(!sec || !stack) return;
+  const layers = [...stack.querySelectorAll('.anat-layer')];
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let raf = null;
+  function update(){
+    raf = null;
+    const r = sec.getBoundingClientRect(), vh = innerHeight;
+    let p = reduce ? 1 : Math.min(Math.max((vh * 0.55 - r.top) / (vh * 0.75), 0), 1);
+    p = 1 - Math.pow(1 - p, 3);                       /* ease-out */
+    const h = stack.getBoundingClientRect().height;
+    layers.forEach(l => { l.style.setProperty('--ty', (parseFloat(l.dataset.dy) * h * (1 - p)).toFixed(1) + 'px'); });
+    stack.classList.toggle('is-open', p > .98);
+  }
+  window.addEventListener('scroll', () => { if(!raf) raf = requestAnimationFrame(update); }, { passive:true });
+  window.addEventListener('resize', update);
+  update();
+}
+
+/* ===== EASTER EGG 1: HOLY ARCADE (código Konami ↑↑↓↓←→←→BA, o 5 toques al sello #1) ===== */
+function initHolyArcade(){
+  const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown','ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+  let pos = 0;
+  document.addEventListener('keydown', (e) => {
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    pos = (k === KONAMI[pos]) ? pos + 1 : (k === KONAMI[0] ? 1 : 0);
+    if(pos === KONAMI.length){ pos = 0; openArcade(); }
+  });
+  const seal = document.querySelector('.award-seal');
+  if(seal){ let n = 0, t = null; seal.style.pointerEvents = 'auto'; seal.addEventListener('click', () => { n++; clearTimeout(t); t = setTimeout(() => n = 0, 1500); if(n >= 5){ n = 0; openArcade(); } }); }
+
+  function openArcade(){
+    if(document.getElementById('holyArcade')) return;
+    const T = ARCADE_TXT;
+    const wrap = document.createElement('div');
+    wrap.id = 'holyArcade'; wrap.className = 'arcade'; wrap.setAttribute('role','dialog'); wrap.setAttribute('aria-label','Holy Arcade');
+    wrap.innerHTML = `<div class="arcade-box"><div class="arcade-top"><span>HOLY ARCADE</span><button type="button" class="arcade-x" aria-label="${T.close}">✕</button></div><canvas width="360" height="540"></canvas><p class="arcade-help">${T.help}</p></div>`;
+    document.body.appendChild(wrap);
+    const cv = wrap.querySelector('canvas'), ctx = cv.getContext('2d');
+    const W = cv.width, H = cv.height;
+    const KINDS = [
+      { n:'pan',  c:'#d8902f', h:16 }, { n:'carne', c:'#5a2a17', h:14 }, { n:'queso', c:'#ffc400', h:8 },
+      { n:'bacon', c:'#a8321e', h:9 },  { n:'salsa', c:'#f0c99a', h:7 }, { n:'holy', c:'#ffd500', h:18, bonus:true }
+    ];
+    let state = 'intro', plateX = W/2, items = [], stack = [], score = 0, lives = 3, t0 = 0, spawnT = 0, last = 0, best = 0;
+    try{ best = +localStorage.getItem('holyArcadeBest') || 0; }catch(e){}
+    const close = () => { cancelAnimationFrame(loopId); wrap.remove(); document.removeEventListener('keydown', onKey); };
+    wrap.querySelector('.arcade-x').addEventListener('click', close);
+    const move = (clientX) => { const r = cv.getBoundingClientRect(); plateX = Math.min(Math.max((clientX - r.left) / r.width * W, 40), W - 40); };
+    cv.addEventListener('pointermove', e => move(e.clientX));
+    cv.addEventListener('pointerdown', e => { move(e.clientX); if(state !== 'play') start(); });
+    const onKey = (e) => { if(e.key === 'Escape') close(); if(e.key === 'ArrowLeft') plateX = Math.max(40, plateX - 26); if(e.key === 'ArrowRight') plateX = Math.min(W - 40, plateX + 26); if((e.key === ' ' || e.key === 'Enter') && state !== 'play'){ e.preventDefault(); start(); } };
+    document.addEventListener('keydown', onKey);
+    function start(){ state = 'play'; items = []; stack = []; score = 0; lives = 3; t0 = performance.now(); spawnT = 0; }
+    function drawLayer(k, x, y, w){
+      ctx.fillStyle = k.c;
+      if(k.n === 'pan'){ ctx.beginPath(); ctx.ellipse(x, y + k.h, w/2, k.h + 4, 0, Math.PI, 0); ctx.fill(); ctx.fillStyle = '#fff3'; ctx.fillRect(x - 10, y + 4, 4, 2); ctx.fillRect(x + 8, y + 7, 4, 2); }
+      else if(k.n === 'queso'){ ctx.beginPath(); ctx.moveTo(x - w/2, y); ctx.lineTo(x + w/2, y); ctx.lineTo(x + w/2 - 6, y + k.h); ctx.lineTo(x + 10, y + k.h); ctx.lineTo(x + 4, y + k.h + 8); ctx.lineTo(x - 2, y + k.h); ctx.lineTo(x - w/2 + 6, y + k.h); ctx.fill(); }
+      else if(k.n === 'holy'){ ctx.save(); ctx.translate(x, y + 9); ctx.beginPath(); for(let i = 0; i < 10; i++){ const r = i % 2 ? 7 : 16, a = i * Math.PI / 5 - Math.PI/2; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath(); ctx.fill(); ctx.restore(); }
+      else { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - w/2, y, w, k.h, 6) : ctx.rect(x - w/2, y, w, k.h); ctx.fill(); if(k.n === 'bacon'){ ctx.fillStyle = '#e9a07a'; ctx.fillRect(x - w/2 + 6, y + 3, w - 12, 2); } }
+    }
+    function txt(t, y, size, color){ ctx.fillStyle = color || '#fff'; ctx.font = `${size}px Anton, Impact, sans-serif`; ctx.textAlign = 'center'; ctx.fillText(t, W/2, y); }
+    let loopId = 0;
+    function loop(now){
+      const dt = Math.min((now - (last || now)) / 1000, .05); last = now;
+      ctx.fillStyle = '#0b0b10'; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(0,229,255,.08)'; for(let i = 0; i < W; i += 24){ ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, H); ctx.stroke(); }
+      if(state === 'play'){
+        const el = (now - t0) / 1000, left = Math.max(0, 30 - el);
+        spawnT -= dt;
+        if(spawnT <= 0){ const k = Math.random() < .08 ? KINDS[5] : KINDS[Math.floor(Math.random() * 5)]; items.push({ k, x: 30 + Math.random() * (W - 60), y: -20, v: 120 + el * 9 + Math.random() * 60 }); spawnT = Math.max(.32, .8 - el * .015); }
+        const plateY = H - 44, top = plateY - Math.min(stack.length, 14) * 9;
+        items.forEach(it => it.y += it.v * dt);
+        items = items.filter(it => {
+          if(it.y > top - 10 && it.y < top + 14 && Math.abs(it.x - plateX) < 46){ if(it.k.bonus){ score += 5; flash = 1; } else { stack.push(it.k); score++; } return false; }
+          if(it.y > H){ if(!it.k.bonus){ lives--; } return false; }
+          return true;
+        });
+        items.forEach(it => drawLayer(it.k, it.x, it.y, 70));
+        ctx.fillStyle = '#d8902f'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(plateX - 42, plateY, 84, 14, 7) : ctx.rect(plateX - 42, plateY, 84, 14); ctx.fill();
+        stack.slice(-14).forEach((k, i) => { ctx.fillStyle = k.c; ctx.fillRect(plateX - 38, plateY - (i + 1) * 9, 76, 8); });
+        if(flash > 0){ ctx.fillStyle = `rgba(255,213,0,${flash * .35})`; ctx.fillRect(0, 0, W, H); flash -= dt * 2; }
+        ctx.textAlign = 'left'; ctx.fillStyle = '#ffd500'; ctx.font = '20px Anton, Impact, sans-serif'; ctx.fillText(`${T.layers}: ${score}`, 14, 30);
+        ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.fillText(`${Math.ceil(left)}s  ${'♥'.repeat(Math.max(lives,0))}`, W - 14, 30);
+        if(left <= 0 || lives <= 0){ state = 'over'; if(score > best){ best = score; try{ localStorage.setItem('holyArcadeBest', String(best)); }catch(e){} } if(window.gtag) gtag('event','holy_arcade',{ score }); }
+      } else if(state === 'intro'){
+        txt('HOLY ARCADE', 190, 46, '#ffd500'); txt(T.goal, 240, 18); txt(T.bonus, 270, 16, '#ffd500'); txt(T.start, 340, 22, '#39ff14');
+        drawLayer(KINDS[5], W/2, 380, 0);
+      } else {
+        txt('GAME OVER', 200, 48, '#ff2b4a'); txt(`${score} ${T.layers.toLowerCase()}`, 250, 30); txt(`${T.best}: ${best}`, 285, 18, '#ffd500');
+        txt(T.brag, 330, 16); txt(T.again, 390, 20, '#39ff14');
+      }
+      loopId = requestAnimationFrame(loop);
+    }
+    let flash = 0;
+    loopId = requestAnimationFrame(loop);
+  }
+}
+
+/* ===== EASTER EGG 2: 7 toques al logo = modo santo (halo dorado + coro) ===== */
+function initHolyMode(){
+  const logo = document.getElementById('logoBtn');
+  if(!logo) return;
+  let n = 0, t = null;
+  logo.addEventListener('click', () => {
+    n++; clearTimeout(t); t = setTimeout(() => n = 0, 1600);
+    if(n < 7) return;
+    n = 0;
+    document.documentElement.classList.add('holy-mode');
+    setTimeout(() => document.documentElement.classList.remove('holy-mode'), 3200);
+    try{
+      const ac = new (window.AudioContext || window.webkitAudioContext)();
+      const now = ac.currentTime, master = ac.createGain();
+      master.gain.setValueAtTime(0, now); master.gain.linearRampToValueAtTime(.16, now + .6); master.gain.linearRampToValueAtTime(0, now + 2.8);
+      master.connect(ac.destination);
+      [261.63, 329.63, 392.0, 523.25].forEach((f, i) => {
+        const o = ac.createOscillator(), g = ac.createGain(), lfo = ac.createOscillator(), lg = ac.createGain();
+        o.type = 'sine'; o.frequency.value = f; lfo.frequency.value = 5 + i * .3; lg.gain.value = 3;
+        lfo.connect(lg); lg.connect(o.frequency); g.gain.value = .25; o.connect(g); g.connect(master);
+        o.start(now); lfo.start(now); o.stop(now + 3); lfo.stop(now + 3);
+      });
+    }catch(e){}
+  });
+}
+
+/* ===== EASTER EGG 3: mensaje para curiosos en la consola ===== */
+function initConsoleEgg(){
+  const art = [
+    '        ___________',
+    '     .-´  ·  ·   · `-.',
+    '    /  ·    ·   ·    ·\\',
+    '   |~~~~~~~~~~~~~~~~~~~|',
+    '   |▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓|',
+    '   |≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈≈|',
+    '    \\_________________/'
+  ].join('\n');
+  try{
+    console.log('%c' + art, 'color:#FFC800; font-family:monospace; font-size:12px; line-height:1.2');
+    console.log('%c' + CONSOLE_TXT, 'color:#fff; background:#E50914; padding:6px 10px; border-radius:4px; font-weight:bold; font-size:13px');
+    console.log('%c↑↑↓↓←→←→BA', 'color:#39ff14; font-family:monospace');
+  }catch(e){}
+}
+
+/* Service worker: la web sigue funcionando sin cobertura (útil dentro del local) */
+function initServiceWorker(){
+  if(!('serviceWorker' in navigator) || location.protocol !== 'https:') return;
+  window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(()=>{}); });
+}
+
 /* Ejecuta cada init de forma aislada: si uno falla, el resto sigue funcionando */
 function safe(fn){ try{ fn(); } catch(err){ console.error('[Holy]', fn.name, err); } }
 
@@ -2124,6 +2308,11 @@ function bootHoly(){
   safe(initCardFx);
   safe(initVideoToggle);
   safe(initViewfinder);
+  safe(initAnatomyExplode);
+  safe(initHolyArcade);
+  safe(initHolyMode);
+  safe(initConsoleEgg);
+  safe(initServiceWorker);
   safe(initAnatomy);
   safe(initFloatCta);
   safe(initMapLoad);
