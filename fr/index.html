@@ -678,12 +678,11 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
 .nav-ig:hover{border-color:var(--gold); color:var(--gold) !important;}
 .nav-cta{font-size:.9rem !important; padding:.6rem 1.2rem !important;}
 .hero-frame .hero-photo{aspect-ratio:4/5 !important;}
-@media (min-width:1001px){ .hero-frame{width:min(380px,100%);} }
 .hero-frame .hero-photo img{width:100%; height:100%; object-fit:cover; object-position:center top;}
 .hero-price{position:absolute; right:-22px; bottom:52px; width:96px; height:96px; border-radius:50%; background:var(--red); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; transform:rotate(8deg); box-shadow:4px 4px 0 rgba(0,0,0,.45); z-index:3; line-height:1;}
 .hero-price .amt{font-family:var(--f-heavy); font-size:1.8rem;}
 .hero-price .lbl{font-family:var(--f-display); font-size:.7rem; letter-spacing:.08em; margin-top:.2rem;}
-.local-video video{width:100%; height:100%; object-fit:cover; display:block;}
+.hero-frame .photo-slot{position:relative;}
 .video-toggle{position:absolute; top:12px; right:12px; z-index:3; width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,255,255,.4); background:rgba(0,0,0,.55); color:#fff; font-size:.8rem; display:grid; place-items:center; backdrop-filter:blur(6px);}
 .video-toggle[aria-pressed="true"] span{font-size:1rem;}
 .how-it-works{margin-top:1.6rem; padding:1.2rem 1.3rem; background:var(--surface-2); border:1px solid var(--border); border-left:4px solid var(--gold); border-radius:12px;}
@@ -926,11 +925,21 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
     <div class="hero-media reveal">
       <div class="hero-frame">
         <div class="tape"></div>
-        <div class="photo-slot hero-photo">
-          <img src="../img/foto-premio.webp" alt="Holy Sh*t, le burger champion du Pays Basque et Top 15 d'Espagne 2026" width="900" height="1125" fetchpriority="high">
+        <div class="photo-slot">
+          <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="../img/hero-video-poster.webp" aria-label="Des clients dégustent des burgers chez Holy, Irun">
+            <source src="../video/holy-hero.webm" type="video/webm">
+            <source src="../video/holy-hero.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="video-toggle" id="videoToggle" aria-label="Mettre la vidéo en pause" aria-pressed="false"><span aria-hidden="true">❚❚</span></button>
         </div>
-        <figcaption>Holy Sh*t · champion du Pays Basque</figcaption>
-        <div class="hero-price"><span class="amt">16€</span><span class="lbl">avec frites</span></div>
+        <figcaption>C'est comme ça chez Holy <span class="rec-dot" aria-hidden="true"></span></figcaption>
+        <div class="award-seal" aria-label="Best Burger Spain 2026 : meilleur burger du Pays Basque">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <defs><path id="sealCircle" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+            <text><textPath href="#sealCircle" textLength="284" lengthAdjust="spacingAndGlyphs">BEST BURGER SPAIN 2026 · Nº1 PAYS BASQUE · TOP 15 ·</textPath></text>
+          </svg>
+          <span class="award-seal-core">#1</span>
+        </div>
       </div>
     </div>
   </div>
@@ -1106,18 +1115,15 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
     </div>
     <div class="container" style="padding:0;">
       <div class="local-scroll horizontal-track" id="localScroll">
-        <div class="local-card local-video reveal">
-          <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="../img/hero-video-poster.webp" aria-label="Des clients dégustent des burgers chez Holy, Irun">
-            <source src="../video/holy-hero.webm" type="video/webm">
-            <source src="../video/holy-hero.mp4" type="video/mp4">
-          </video>
-          <button type="button" class="video-toggle" id="videoToggle" aria-label="Mettre la vidéo en pause" aria-pressed="false"><span aria-hidden="true">❚❚</span></button>
-          <div class="caption">C'est comme ça chez Holy<small>un jour comme les autres à Santiago Kalea</small></div>
-        </div>
         <div class="local-card reveal">
           <img src="../img/ambiente-1.webp" alt="Ambiance Holy Irun" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
           <div class="photo-fallback"><span class="icon">📸</span><span class="label">PHOTO AMBIANCE 1</span></div>
           <div class="caption">L'ambiance<small>arcade, néons et bonne compagnie</small></div>
+        </div>
+        <div class="local-card reveal">
+          <img src="../img/ambiente-2.webp" alt="Ambiance Holy Irun — comptoir" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="photo-fallback"><span class="icon">📸</span><span class="label">PHOTO AMBIANCE 2</span></div>
+          <div class="caption">Le comptoir<small>là où tout commence</small></div>
         </div>
         <div class="local-card reveal">
           <img src="../img/alvarito-comiendo.webp" alt="Client qui déguste" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -1190,14 +1196,9 @@ html.js .reveal.is-visible{opacity:1; transform:translateY(0);}
   </div>
   <div class="bento reveal" id="bento">
     <div class="bento-col">
-      <div class="bento-tile b5" style="aspect-ratio:640/813">
-        <img src="../img/ambiente-2.webp" alt="Le comptoir de Holy à Irun" width="640" height="813" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="photo-fallback"><span class="icon">📸</span><span class="label">PHOTO : LE COMPTOIR</span></div>
-        <span class="bento-sticker">LE COMPTOIR</span>
-      </div>
-      <div class="bento-tile b2" style="aspect-ratio:720/570">
-        <img src="../img/holy-primer-dia.webp" alt="Les fondateurs de Holy en cuisine" width="720" height="570" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="photo-fallback"><span class="icon">👥</span><span class="label">PHOTO : FONDATEURS</span></div>
+      <div class="bento-tile b5" style="aspect-ratio:900/1125">
+        <img src="../img/foto-premio.webp" alt="Holy Sh*t : Top 15 Espagne, champion du Pays Basque" width="900" height="1125" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="photo-fallback"><span class="icon">🏆</span><span class="label">PHOTO : PRIX</span></div>
       </div>
     </div>
     <div class="bento-col">
@@ -1991,7 +1992,7 @@ function initCardFx(){
 /* Pausa del vídeo del local (accesibilidad: control visible del movimiento) */
 function initVideoToggle(){
   const btn = document.getElementById('videoToggle');
-  const v = document.querySelector('.local-video video');
+  const v = document.querySelector('.hero-video');
   if(!btn || !v) return;
   btn.addEventListener('click', (e) => {
     e.stopPropagation();
