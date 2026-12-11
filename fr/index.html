@@ -1887,7 +1887,14 @@ function initPlancha(){
   const btn = document.getElementById('planchaBtn');
   let on = false, ac = null;
   try{ on = localStorage.getItem('holySound') === '1'; }catch(e){}
-  const ctx = () => { if(!ac){ try{ ac = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } } if(ac.state === 'suspended') ac.resume(); return ac; };
+  let holyUnmuteEl = null;
+  const ctx = () => {
+    try{ if(navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}
+    try{ if(!holyUnmuteEl){ holyUnmuteEl = new Audio('data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=='); holyUnmuteEl.setAttribute('playsinline', ''); } const pr = holyUnmuteEl.play(); if(pr && pr.catch) pr.catch(() => {}); }catch(e){}
+    if(!ac){ try{ ac = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } }
+    if(ac.state === 'suspended') ac.resume();
+    return ac;
+  };
   function sizzle(sec){
     if(!on) return;
     const a = ctx(); if(!a) return;
@@ -2571,9 +2578,9 @@ function initHolyArcade(){
       if(!ac){
         try{ ac = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; }
         const comp = ac.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.attack.value = .004; comp.release.value = .2;
-        master = ac.createGain(); master.gain.value = .9; master.connect(comp).connect(ac.destination);
-        musicBus = ac.createGain(); musicBus.gain.value = .32; musicBus.connect(master);
-        sfxBus = ac.createGain(); sfxBus.gain.value = .8; sfxBus.connect(master);
+        master = ac.createGain(); master.gain.value = 1; master.connect(comp).connect(ac.destination);
+        musicBus = ac.createGain(); musicBus.gain.value = .42; musicBus.connect(master);
+        sfxBus = ac.createGain(); sfxBus.gain.value = 1; sfxBus.connect(master);
         // reverb generada (sala pequeña de neón)
         verb = ac.createConvolver(); const len = ac.sampleRate * 1.6, ir = ac.createBuffer(2, len, ac.sampleRate);
         for(let c = 0; c < 2; c++){ const d = ir.getChannelData(c); for(let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3.2); }
@@ -2639,17 +2646,33 @@ function initHolyArcade(){
         }
       }
       return {
-        start(){ if(!au()) return; on = true; step = 0; next = ac.currentTime + .05; bpm = 112; clearInterval(timer); timer = setInterval(schedule, 25); musicBus.gain.cancelScheduledValues(ac.currentTime); musicBus.gain.setValueAtTime(.32, ac.currentTime); },
-        stop(){ on = false; clearInterval(timer); if(ac && musicBus){ musicBus.gain.setTargetAtTime(0, ac.currentTime, .15); setTimeout(() => { if(!on && musicBus) musicBus.gain.value = .32; }, 900); } },
+        start(){ if(!au()) return; on = true; step = 0; next = ac.currentTime + .05; bpm = 112; clearInterval(timer); timer = setInterval(schedule, 25); musicBus.gain.cancelScheduledValues(ac.currentTime); musicBus.gain.setValueAtTime(.42, ac.currentTime); },
+        stop(){ on = false; clearInterval(timer); if(ac && musicBus){ musicBus.gain.setTargetAtTime(0, ac.currentTime, .15); setTimeout(() => { if(!on && musicBus) musicBus.gain.value = .42; }, 900); } },
         tempo(lv){ bpm = Math.min(150, 112 + (lv - 1) * 6); },
         get on(){ return on; }
       };
     })();
+    /* Desbloqueo de audio en móvil: iOS/Android solo dejan sonar tras un toque "completo" (soltar el dedo),
+       y en iPhone el interruptor de silencio apaga el Web Audio salvo que haya un <audio> sonando. */
+    let silentEl = null;
+    function unlockAudio(){
+      if(!sound) return;
+      try{ if(navigator.audioSession) navigator.audioSession.type = 'playback'; }catch(e){}
+      const a = au(); if(!a) return;
+      if(a.state !== 'running'){ try{ a.resume(); }catch(e){} }
+      try{ const b = a.createBuffer(1, 1, 22050), src = a.createBufferSource(); src.buffer = b; src.connect(a.destination); src.start(0); }catch(e){}
+      try{
+        if(!silentEl){ silentEl = new Audio('data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA=='); silentEl.loop = true; silentEl.setAttribute('playsinline', ''); silentEl.preload = 'auto'; }
+        if(silentEl.paused){ const pr = silentEl.play(); if(pr && pr.catch) pr.catch(() => {}); }
+      }catch(e){}
+    }
+    ['pointerup', 'touchend', 'click', 'keydown'].forEach(ev => wrap.addEventListener(ev, unlockAudio, { passive:true }));
+    window.__holyArcadeAudio = () => (ac ? ac.state : 'none');
     sndBtn.addEventListener('click', () => {
       sound = !sound; sndBtn.setAttribute('aria-pressed', String(sound));
       try{ localStorage.setItem('holyArcadeSnd', sound ? '1' : '0'); }catch(e){}
-      if(sound){ au(); sfx.blip(1); if(state === 'play' || state === 'count') music.start(); music.tempo(level); }
-      else { music.stop(); }
+      if(sound){ unlockAudio(); sfx.blip(1); if(state === 'play' || state === 'count') music.start(); music.tempo(level); }
+      else { music.stop(); if(silentEl) silentEl.pause(); }
     });
 
     /* ---------- Efectos ---------- */
@@ -2946,7 +2969,7 @@ function initHolyArcade(){
     const onVis = () => { paused = document.hidden; last = 0; if(ac){ if(document.hidden) ac.suspend(); else if(sound) ac.resume(); } };
     document.addEventListener('keydown', onKey); document.addEventListener('keyup', onKeyUp); document.addEventListener('visibilitychange', onVis);
     function close(){
-      cancelAnimationFrame(loopId); music.stop(); wrap.remove();
+      cancelAnimationFrame(loopId); music.stop(); if(silentEl){ silentEl.pause(); silentEl = null; } wrap.remove();
       document.removeEventListener('keydown', onKey); document.removeEventListener('keyup', onKeyUp); document.removeEventListener('visibilitychange', onVis);
       document.documentElement.style.overflow = prevOverflow;
       if(vidWasPlaying) heroVid.play().catch(() => {});
